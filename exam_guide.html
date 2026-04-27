@@ -1,0 +1,2954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agile & ALM Exam Preparation Guide</title>
+<style>
+  :root {
+    --bg: #0a0a12;
+    --bg2: #111120;
+    --bg3: #1a1a2e;
+    --card: #16213e;
+    --card2: #1a1f3c;
+    --accent: #00d4ff;
+    --accent2: #7b2fff;
+    --accent3: #ff6b35;
+    --accent4: #00ff88;
+    --gold: #ffd700;
+    --text: #e8e8f0;
+    --text2: #a0a0c0;
+    --border: #2a2a4a;
+    --red: #ff4466;
+    --green: #00ff88;
+    --yellow: #ffdd44;
+    --blue: #4488ff;
+    --purple: #aa44ff;
+    --teal: #00ccaa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  /* HEADER */
+  .main-header {
+    background: linear-gradient(135deg, #0a0a20 0%, #1a0a3e 50%, #0a1a3e 100%);
+    border-bottom: 2px solid var(--accent2);
+    padding: 2.5rem 2rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .main-header h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+  }
+  .main-header p { color: var(--text2); font-size: 0.9rem; margin-top: 0.3rem; }
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .nav-tab {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.2s;
+    background: var(--bg3);
+    color: var(--text2);
+  }
+  .nav-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-tab.active { background: var(--accent2); color: white; border-color: var(--accent2); }
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  /* SECTION */
+  .module-section { display: none; padding-top: 2rem; }
+  .module-section.active { display: block; }
+  /* MODULE BADGE */
+  .module-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1.2rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .badge-m1 { background: rgba(0,212,255,0.15); color: var(--accent); border: 1px solid rgba(0,212,255,0.3); }
+  .badge-m2 { background: rgba(123,47,255,0.15); color: var(--accent2); border: 1px solid rgba(123,47,255,0.3); }
+  .badge-m3 { background: rgba(255,107,53,0.15); color: var(--accent3); border: 1px solid rgba(255,107,53,0.3); }
+  .badge-m4 { background: rgba(0,255,136,0.15); color: var(--accent4); border: 1px solid rgba(0,255,136,0.3); }
+  .badge-m5 { background: rgba(255,221,68,0.15); color: var(--gold); border: 1px solid rgba(255,221,68,0.3); }
+  .badge-m6 { background: rgba(170,68,255,0.15); color: var(--purple); border: 1px solid rgba(170,68,255,0.3); }
+  .badge-m7 { background: rgba(0,204,170,0.15); color: var(--teal); border: 1px solid rgba(0,204,170,0.3); }
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.5px;
+  }
+  .section-subtitle { color: var(--text2); margin-bottom: 2rem; font-size: 0.95rem; }
+  /* ANALYSIS GRID */
+  .analysis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .analysis-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+  }
+  .analysis-card h3 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+  .analysis-card ul { list-style: none; }
+  .analysis-card ul li {
+    font-size: 0.88rem;
+    color: var(--text2);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .analysis-card ul li:last-child { border-bottom: none; }
+  .analysis-card ul li::before { content: '▸'; font-size: 0.7rem; margin-top: 0.3rem; flex-shrink: 0; }
+  /* TOPIC BLOCK */
+  .topic-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .topic-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .topic-header:hover { background: rgba(255,255,255,0.02); }
+  .topic-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .topic-header h2 { font-size: 1.05rem; font-weight: 600; }
+  .topic-toggle { margin-left: auto; color: var(--text2); font-size: 1.2rem; transition: transform 0.2s; }
+  .topic-body { padding: 1.5rem; display: none; }
+  .topic-body.open { display: block; }
+  /* CONTENT BLOCKS */
+  .def-box {
+    background: rgba(0,212,255,0.05);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  .def-box .label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.3rem; }
+  .def-box p { font-size: 0.92rem; color: var(--text); }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+  .info-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .info-card h4 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+  .info-card ul { list-style: none; }
+  .info-card ul li { font-size: 0.85rem; color: var(--text2); padding: 0.2rem 0; padding-left: 0.8rem; position: relative; }
+  .info-card ul li::before { content: '·'; position: absolute; left: 0; color: var(--accent); font-size: 1.2rem; line-height: 1; top: 0.15rem; }
+  /* MARK SECTIONS */
+  .mark-section { margin: 1.5rem 0; }
+  .mark-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .mark-badge {
+    padding: 0.25rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .mark-2 { background: rgba(0,255,136,0.15); color: var(--green); }
+  .mark-5 { background: rgba(0,212,255,0.15); color: var(--accent); }
+  .mark-10 { background: rgba(255,107,53,0.15); color: var(--accent3); }
+  .mark-16 { background: rgba(170,68,255,0.15); color: var(--purple); }
+  .q-block {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+  .q-block .q-label { font-size: 0.75rem; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+  .q-block .question { font-size: 0.92rem; font-weight: 600; color: var(--text); margin-bottom: 0.6rem; }
+  .q-block .answer { font-size: 0.88rem; color: var(--text2); line-height: 1.7; }
+  .q-block .answer strong { color: var(--text); font-weight: 600; }
+  /* MODEL ANSWER */
+  .model-answer {
+    background: var(--bg);
+    border: 1px solid rgba(123,47,255,0.3);
+    border-radius: 10px;
+    padding: 1.2rem;
+  }
+  .model-answer .ma-header { font-size: 0.75rem; font-weight: 700; color: var(--accent2); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.8rem; }
+  .model-answer h4 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin: 0.8rem 0 0.3rem; border-left: 2px solid var(--accent2); padding-left: 0.6rem; }
+  .model-answer p { font-size: 0.88rem; color: var(--text2); margin-bottom: 0.5rem; }
+  .model-answer ul { list-style: none; margin-bottom: 0.5rem; }
+  .model-answer ul li { font-size: 0.88rem; color: var(--text2); padding: 0.2rem 0 0.2rem 1rem; position: relative; }
+  .model-answer ul li::before { content: '▸'; position: absolute; left: 0; color: var(--accent2); font-size: 0.7rem; top: 0.35rem; }
+  /* TABLE */
+  .styled-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0; }
+  .styled-table th { background: var(--bg3); color: var(--text); padding: 0.6rem 0.8rem; text-align: left; border: 1px solid var(--border); font-weight: 600; font-size: 0.82rem; }
+  .styled-table td { padding: 0.55rem 0.8rem; border: 1px solid var(--border); color: var(--text2); vertical-align: top; }
+  .styled-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  /* DIAGRAM */
+  .diagram-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+  }
+  .diagram-label { font-size: 0.75rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; font-weight: 600; }
+  /* KEYWORDS */
+  .keywords-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.8rem 0;
+  }
+  .kw {
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(0,212,255,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(0,212,255,0.2);
+  }
+  /* WARNING / TIP BOXES */
+  .warn-box {
+    background: rgba(255,68,102,0.08);
+    border-left: 3px solid var(--red);
+    border-radius: 0 8px 8px 0;
+    padding: 0.8rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.87rem;
+    color: var(--text2);
+  }
+  .warn-box .label { font-size: 0.75rem; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+  .tip-box {
+    background: rgba(0,255,136,0.06);
+    border-left: 3px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    padding: 0.8rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.87rem;
+    color: var(--text2);
+  }
+  .tip-box .label { font-size: 0.75rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+  /* REVISION SHEET */
+  .revision-sheet {
+    background: linear-gradient(135deg, var(--card) 0%, var(--card2) 100%);
+    border: 2px solid var(--accent2);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+  }
+  .revision-sheet h3 { font-size: 1.1rem; font-weight: 800; color: var(--accent2); margin-bottom: 1rem; }
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .rev-item h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text2); margin-bottom: 0.5rem; }
+  .rev-item ul { list-style: none; }
+  .rev-item ul li { font-size: 0.83rem; color: var(--text); padding: 0.2rem 0; padding-left: 0.8rem; position: relative; }
+  .rev-item ul li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-size: 0.7rem; top: 0.3rem; }
+  /* PREDICTED Q SECTION */
+  .pq-section { margin: 2rem 0; }
+  .pq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .pq-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .pq-card-header {
+    padding: 0.6rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .pq-card-body { padding: 0.8rem 1rem; }
+  .pq-item { font-size: 0.85rem; color: var(--text2); padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); counter-increment: pq; }
+  .pq-item:last-child { border-bottom: none; }
+  .pq-list { counter-reset: pq; list-style: none; }
+  /* STRATEGY */
+  .strategy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .strategy-card {
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .strategy-card-header { padding: 0.8rem 1.2rem; font-weight: 700; font-size: 0.9rem; }
+  .strategy-card-body { padding: 0.8rem 1.2rem; }
+  .strategy-card-body li { font-size: 0.87rem; color: var(--text2); padding: 0.3rem 0; list-style: none; padding-left: 1rem; position: relative; }
+  .strategy-card-body li::before { content: '→'; position: absolute; left: 0; color: var(--gold); }
+  /* PRIORITY TAGS */
+  .priority-high { color: var(--red); font-weight: 700; }
+  .priority-med { color: var(--yellow); font-weight: 700; }
+  .priority-low { color: var(--green); font-weight: 700; }
+  /* SVG DIAGRAMS */
+  svg text { font-family: 'Segoe UI', sans-serif; }
+  /* SCROLL */
+  html { scroll-behavior: smooth; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  /* UTIL */
+  .mt1 { margin-top: 1rem; }
+  .mt2 { margin-top: 2rem; }
+  .mb1 { margin-bottom: 1rem; }
+  .sep { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+  .inline-note { font-size: 0.8rem; color: var(--text2); font-style: italic; }
+  .exam-tip {
+    background: rgba(255,221,68,0.07);
+    border: 1px solid rgba(255,221,68,0.25);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.85rem;
+    color: var(--yellow);
+    margin: 0.6rem 0;
+  }
+  .exam-tip span { font-weight: 700; }
+  /* WRITING GUIDE */
+  .write-guide {
+    background: var(--bg3);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 12px;
+    padding: 1.2rem;
+    margin: 1rem 0;
+  }
+  .write-guide h4 { color: var(--accent); font-size: 0.9rem; margin-bottom: 0.8rem; }
+  .write-step {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    margin-bottom: 0.6rem;
+  }
+  .write-step .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent2);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .write-step p { font-size: 0.87rem; color: var(--text2); }
+  .write-step p strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="main-header">
+  <h1>⚡ University Exam Strategist — Agile, ALM & Metrics</h1>
+  <p>Modules 1, 2, 3, 4, 5, 6, 7 · High-Score Preparation · Model Answers · Predicted Questions</p>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showModule('m1')">Module 1: KM</div>
+    <div class="nav-tab" onclick="showModule('m2')">Module 2: ALM</div>
+    <div class="nav-tab" onclick="showModule('m3')">Module 3: Scrum & Agile</div>
+    <div class="nav-tab" onclick="showModule('m4')">Module 4: CMMI+TFS</div>
+    <div class="nav-tab" onclick="showModule('m5')">Module 5: Cloud CI/CD</div>
+    <div class="nav-tab" onclick="showModule('m6')">Module 6: Metrics</div>
+    <div class="nav-tab" onclick="showModule('m7')">Module 7: Agile PM</div>
+    <div class="nav-tab" onclick="showModule('pq')">Predicted Qs</div>
+    <div class="nav-tab" onclick="showModule('strategy')">Final Strategy</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- MODULE 1: KNOWLEDGE MANAGEMENT -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="m1" class="module-section active">
+  <div class="module-badge badge-m1">★ Module 1 — Knowledge Management</div>
+  <div class="section-title">Knowledge Management</div>
+  <div class="section-subtitle">KM Drivers · Components · Models · CMM Integration · Exam-Ready Coverage</div>
+
+  <!-- HIGH PROB ANALYSIS -->
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <h3 style="color:var(--accent)">🔥 High-Probability Topics</h3>
+      <ul>
+        <li>KM Drivers (internal + external) — always 5/10 mark</li>
+        <li>KM Components (People, Process, Technology)</li>
+        <li>Personal KM vs Organizational KM — comparison table</li>
+        <li>KM Evolution Cycle / KM Lifecycle</li>
+        <li>KM in CMM Levels (Level 2–5)</li>
+        <li>Tacit vs Explicit Knowledge</li>
+        <li>Nonaka's SECI Model (Socialization-Externalization-Combination-Internalization)</li>
+      </ul>
+    </div>
+    <div class="analysis-card">
+      <h3 style="color:var(--accent3)">⚠️ Tricky/Confusing Areas</h3>
+      <ul>
+        <li>Confusing Personal KM with Individual Knowledge — different scope</li>
+        <li>Mixing up SECI quadrants in exam answers</li>
+        <li>Forgetting "Technology" as a KM component (only listing People+Process)</li>
+        <li>KM in CMM: confusing levels 2 and 3 responsibilities</li>
+        <li>KM Drivers: not separating "business drivers" from "technology drivers"</li>
+      </ul>
+    </div>
+    <div class="analysis-card">
+      <h3 style="color:var(--green)">📌 Examiner Keyword List</h3>
+      <ul>
+        <li>Tacit knowledge, Explicit knowledge</li>
+        <li>Knowledge repository, Knowledge base</li>
+        <li>SECI model, Ba (shared space)</li>
+        <li>Codification vs Personalization</li>
+        <li>Communities of Practice (CoP)</li>
+        <li>Lessons learned, Best practices</li>
+        <li>Knowledge audit, Knowledge map</li>
+      </ul>
+    </div>
+    <div class="analysis-card">
+      <h3 style="color:var(--gold)">📝 Long Answer Focus Areas</h3>
+      <ul>
+        <li>Explain KM lifecycle with diagram (10/16 mark)</li>
+        <li>KM in CMM Levels — tabular + explanation (10 mark)</li>
+        <li>Compare tacit vs explicit + SECI model (16 mark)</li>
+        <li>KM Components with real org example (10 mark)</li>
+        <li>KM Drivers — internal vs external with table (5/10 mark)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TOPIC 1: KM DEFINITION -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(0,212,255,0.15);color:var(--accent)">T1</div>
+      <h2>Knowledge Management — Definition, Types & SECI Model</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">Precise Definition</div>
+        <p><strong>Knowledge Management (KM)</strong> is the systematic process of creating, capturing, organizing, distributing, and applying knowledge assets within an organization to improve performance, foster innovation, and gain competitive advantage. It bridges the gap between what an organization <em>knows</em> and what it <em>does</em>.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4 style="color:var(--accent)">Tacit Knowledge</h4>
+          <ul>
+            <li>Personal, experience-based, hard to articulate</li>
+            <li>Exists in human minds</li>
+            <li>Example: Expert debugging intuition</li>
+            <li>Transferred via mentoring, apprenticeship</li>
+            <li>High value, hard to replicate</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent2)">Explicit Knowledge</h4>
+          <ul>
+            <li>Documented, codified, transferable</li>
+            <li>Exists in databases, manuals, wikis</li>
+            <li>Example: API documentation, SRS</li>
+            <li>Transferred via documents, e-learning</li>
+            <li>Easier to share but often incomplete</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent3)">Embedded Knowledge</h4>
+          <ul>
+            <li>Locked in processes, culture, routines</li>
+            <li>Exists in org structure and norms</li>
+            <li>Example: Agile retrospective culture</li>
+            <li>Transferred via org transformation</li>
+            <li>Hardest to transfer outside org</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:1.2rem 0 0.8rem;font-size:1rem">Nonaka's SECI Model</h3>
+      <div class="diagram-box">
+        <div class="diagram-label">SECI Model — Knowledge Conversion</div>
+        <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px">
+          <rect x="10" y="10" width="240" height="130" rx="10" fill="rgba(0,212,255,0.08)" stroke="#00d4ff" stroke-width="1"/>
+          <text x="130" y="45" text-anchor="middle" fill="#00d4ff" font-size="13" font-weight="700">Socialization</text>
+          <text x="130" y="63" text-anchor="middle" fill="#a0a0c0" font-size="11">Tacit → Tacit</text>
+          <text x="130" y="82" text-anchor="middle" fill="#a0a0c0" font-size="10">Face-to-face sharing,</text>
+          <text x="130" y="96" text-anchor="middle" fill="#a0a0c0" font-size="10">apprenticeship, pair programming</text>
+          <text x="130" y="115" text-anchor="middle" fill="#e8e8f0" font-size="10">e.g. Code reviews, standups</text>
+
+          <rect x="270" y="10" width="240" height="130" rx="10" fill="rgba(123,47,255,0.08)" stroke="#7b2fff" stroke-width="1"/>
+          <text x="390" y="45" text-anchor="middle" fill="#7b2fff" font-size="13" font-weight="700">Externalization</text>
+          <text x="390" y="63" text-anchor="middle" fill="#a0a0c0" font-size="11">Tacit → Explicit</text>
+          <text x="390" y="82" text-anchor="middle" fill="#a0a0c0" font-size="10">Articulating tacit knowledge</text>
+          <text x="390" y="96" text-anchor="middle" fill="#a0a0c0" font-size="10">into documents, models</text>
+          <text x="390" y="115" text-anchor="middle" fill="#e8e8f0" font-size="10">e.g. Writing user stories, wikis</text>
+
+          <rect x="10" y="160" width="240" height="130" rx="10" fill="rgba(0,255,136,0.07)" stroke="#00ff88" stroke-width="1"/>
+          <text x="130" y="195" text-anchor="middle" fill="#00ff88" font-size="13" font-weight="700">Internalization</text>
+          <text x="130" y="213" text-anchor="middle" fill="#a0a0c0" font-size="11">Explicit → Tacit</text>
+          <text x="130" y="232" text-anchor="middle" fill="#a0a0c0" font-size="10">Learning by doing,</text>
+          <text x="130" y="246" text-anchor="middle" fill="#a0a0c0" font-size="10">reading documentation</text>
+          <text x="130" y="265" text-anchor="middle" fill="#e8e8f0" font-size="10">e.g. Following CI/CD runbooks</text>
+
+          <rect x="270" y="160" width="240" height="130" rx="10" fill="rgba(255,107,53,0.08)" stroke="#ff6b35" stroke-width="1"/>
+          <text x="390" y="195" text-anchor="middle" fill="#ff6b35" font-size="13" font-weight="700">Combination</text>
+          <text x="390" y="213" text-anchor="middle" fill="#a0a0c0" font-size="11">Explicit → Explicit</text>
+          <text x="390" y="232" text-anchor="middle" fill="#a0a0c0" font-size="10">Combining/organizing</text>
+          <text x="390" y="246" text-anchor="middle" fill="#a0a0c0" font-size="10">existing documented knowledge</text>
+          <text x="390" y="265" text-anchor="middle" fill="#e8e8f0" font-size="10">e.g. Aggregating test reports</text>
+        </svg>
+      </div>
+
+      <div class="keywords-box">
+        <span class="kw">SECI</span><span class="kw">Nonaka & Takeuchi</span><span class="kw">Ba</span><span class="kw">Knowledge spiral</span><span class="kw">Tacit</span><span class="kw">Explicit</span><span class="kw">Externalization</span><span class="kw">Internalization</span>
+      </div>
+
+      <!-- Q BANK -->
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-2">2 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q1</div>
+          <div class="question">Define Knowledge Management. (2M)</div>
+          <div class="answer">KM is the systematic process of creating, capturing, organizing, sharing, and applying an organization's knowledge assets to enhance performance and competitive advantage. It encompasses both tacit knowledge (personal, experiential) and explicit knowledge (documented, codified).</div>
+        </div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q2</div>
+          <div class="question">Distinguish between tacit and explicit knowledge. (2M)</div>
+          <div class="answer"><strong>Tacit knowledge</strong> is personal, experience-based, and difficult to articulate (e.g., expert intuition), while <strong>explicit knowledge</strong> is codified, documented, and easily transferable (e.g., manuals, wikis). Tacit is high-value but context-dependent; explicit is reusable but may lose nuance.</div>
+        </div>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-5">5 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q3</div>
+          <div class="question">Explain Nonaka's SECI model with examples. (5M)</div>
+          <div class="answer">
+            <strong>SECI Model (Socialization, Externalization, Combination, Internalization)</strong> describes how knowledge is converted and created in organizations:<br><br>
+            <strong>1. Socialization (Tacit→Tacit):</strong> Knowledge shared through direct experience — pair programming, daily standups, apprenticeship.<br>
+            <strong>2. Externalization (Tacit→Explicit):</strong> Converting experience into documents — writing user stories, architecture decisions, post-mortems.<br>
+            <strong>3. Combination (Explicit→Explicit):</strong> Merging and organizing documented knowledge — creating dashboards from multiple reports, knowledge bases.<br>
+            <strong>4. Internalization (Explicit→Tacit):</strong> Learning from documents — reading runbooks until they become intuitive skill.<br><br>
+            This forms a <strong>knowledge spiral</strong> driving organizational learning and innovation continuously.
+          </div>
+        </div>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-16">16 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q — University Long Answer</div>
+          <div class="question">Discuss the SECI model of knowledge management with a neat diagram. How does this model support knowledge creation in software organizations? (16M)</div>
+          <div class="model-answer">
+            <div class="ma-header">★ Model Answer — Write Exactly This Structure</div>
+            <h4>1. Introduction (3 lines)</h4>
+            <p>Knowledge Management is a strategic discipline that enables organizations to leverage their intellectual assets for competitive advantage. One of the most influential frameworks in KM is Nonaka and Takeuchi's SECI Model (1995), which explains how knowledge is created through four dynamic conversion processes. In software organizations, this model directly maps to collaborative practices like code reviews, documentation, and cross-team knowledge transfer.</p>
+            <h4>2. Definition of Knowledge Types</h4>
+            <ul>
+              <li><strong>Tacit Knowledge:</strong> Embedded in human experience — developer intuition, debugging expertise, architectural judgment. Difficult to transfer through documents alone.</li>
+              <li><strong>Explicit Knowledge:</strong> Formalized in documents, databases, wikis — requirements specifications, test cases, API documentation. Easily transferable but may lose context.</li>
+            </ul>
+            <h4>3. SECI Model — Four Quadrants (Draw the 2×2 Diagram Here)</h4>
+            <ul>
+              <li><strong>Socialization (Tacit → Tacit):</strong> Knowledge shared through observation and practice. In software: pair programming sessions, sprint reviews, on-boarding shadowing. The key enabler is shared physical/virtual space called 'Ba'.</li>
+              <li><strong>Externalization (Tacit → Explicit):</strong> Converting personal insight into reusable artifacts. In software: writing architecture decision records (ADRs), documenting retrospective outcomes, creating design patterns. This is the most critical phase for organizational learning.</li>
+              <li><strong>Combination (Explicit → Explicit):</strong> Synthesizing multiple explicit sources into new knowledge. In software: generating release notes from multiple bug reports, building a project wiki from technical specifications, creating dashboards from multiple data sources.</li>
+              <li><strong>Internalization (Explicit → Tacit):</strong> Individuals absorbing documented knowledge into personal competency. In software: developers following runbooks until procedures become instinctive, junior developers reading code standards and internalizing clean code habits.</li>
+            </ul>
+            <h4>4. Knowledge Spiral</h4>
+            <p>The SECI process is not a one-time cycle but a continuous upward spiral. Each iteration expands the knowledge base at a higher level — from individual → team → organizational → inter-organizational. This spiral is the foundation of organizational innovation.</p>
+            <h4>5. Concept of 'Ba' (Shared Space)</h4>
+            <p>Nonaka introduced 'Ba' as the context/space that enables knowledge creation. In agile teams, 'Ba' manifests as sprint ceremonies, shared collaboration tools (Jira, Confluence), and team war rooms. Without Ba, socialization and externalization are hindered.</p>
+            <h4>6. Application in Software Organizations</h4>
+            <ul>
+              <li>Lessons-learned databases (Externalization + Combination)</li>
+              <li>Communities of Practice — CoPs (Socialization)</li>
+              <li>Internal tech talks and documentation drives (Externalization)</li>
+              <li>Onboarding via documentation followed by hands-on work (Combination → Internalization)</li>
+            </ul>
+            <h4>7. Advantages of SECI in Software Orgs</h4>
+            <ul>
+              <li>Reduces knowledge loss when employees leave (Externalization captures tacit knowledge)</li>
+              <li>Accelerates onboarding through Internalization phase</li>
+              <li>Promotes innovation through knowledge combination</li>
+              <li>Reduces rework via shared lessons-learned repositories</li>
+            </ul>
+            <h4>8. Conclusion</h4>
+            <p>The SECI model provides a comprehensive framework for understanding how knowledge creation drives organizational learning. In software development, it directly supports agile practices by ensuring knowledge captured in one sprint is socialized, externalized, combined, and internalized in subsequent iterations, creating a continuously improving knowledge base.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="write-guide">
+        <h4>✍ How to Write This in Exam (16M)</h4>
+        <div class="write-step"><div class="step-num">1</div><p><strong>First sentence:</strong> "Knowledge Management (KM) is the systematic process of creating, capturing, and leveraging an organization's knowledge assets..."</p></div>
+        <div class="write-step"><div class="step-num">2</div><p><strong>Draw the 2×2 SECI grid</strong> immediately after defining knowledge types. Label all 4 quadrants with arrows showing the spiral.</p></div>
+        <div class="write-step"><div class="step-num">3</div><p><strong>Explain each quadrant</strong> with a software industry example (not generic). Use subheadings.</p></div>
+        <div class="write-step"><div class="step-num">4</div><p><strong>Add 'Ba'</strong> concept — this is what separates average from distinction-level answers.</p></div>
+        <div class="write-step"><div class="step-num">5</div><p><strong>Conclude</strong> by linking SECI to agile practices specifically — shows applied understanding.</p></div>
+        <div class="warn-box"><div class="label">❌ Mark Reducer</div>Only explaining SECI without linking to software context. Always connect to real practices: code reviews = Socialization, writing wikis = Externalization.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 2: KM DRIVERS -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(123,47,255,0.15);color:var(--accent2)">T2</div>
+      <h2>KM Drivers — Internal & External</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">Definition</div>
+        <p><strong>KM Drivers</strong> are the forces — both internal to the organization and external in the environment — that compel organizations to adopt Knowledge Management practices. They create the urgency and business case for KM investments.</p>
+      </div>
+
+      <table class="styled-table">
+        <thead>
+          <tr><th>Internal Drivers</th><th>External Drivers</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Employee attrition / brain drain — loss of critical tacit knowledge</td><td>Rapid technological change requiring constant upskilling</td></tr>
+          <tr><td>Cross-functional collaboration needs in distributed teams</td><td>Intense global competition requiring faster innovation</td></tr>
+          <tr><td>Reducing redundant work and improving productivity</td><td>Customer demand for faster, higher-quality service delivery</td></tr>
+          <tr><td>Need for consistent quality across all delivery locations</td><td>Regulatory compliance requiring documented knowledge trails</td></tr>
+          <tr><td>Enabling reuse of existing solutions and best practices</td><td>Mergers/acquisitions requiring knowledge integration</td></tr>
+          <tr><td>Continuous improvement culture (Kaizen, TQM)</td><td>Open source ecosystems demanding contribution and capture</td></tr>
+          <tr><td>Building learning organizations for long-term sustainability</td><td>Digital transformation mandating knowledge-driven decisions</td></tr>
+        </tbody>
+      </table>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-5">5 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">Explain any five drivers of Knowledge Management with examples. (5M)</div>
+          <div class="answer">
+            <strong>1. Employee Attrition (Internal):</strong> When experienced employees leave, their tacit knowledge is lost. KM creates knowledge repositories, pair-programming documentation, and succession plans to prevent this.<br><br>
+            <strong>2. Globalization (External):</strong> Organizations operating across multiple geographies need consistent knowledge standards. KM ensures distributed teams access the same best practices through centralized knowledge bases.<br><br>
+            <strong>3. Competitive Pressure (External):</strong> Faster product innovation cycles demand that organizations reuse existing knowledge rather than reinventing solutions. KM reduces time-to-market.<br><br>
+            <strong>4. Regulatory Compliance (External):</strong> Industries like banking and healthcare require documented audit trails. KM ensures all processes and decisions are captured and retrievable.<br><br>
+            <strong>5. Digital Transformation (External):</strong> Rapid technology adoption requires continuous learning. KM platforms provide curated learning paths, upskilling resources, and communities of practice to support workforce transformation.
+          </div>
+        </div>
+      </div>
+
+      <div class="keywords-box">
+        <span class="kw">Brain drain</span><span class="kw">Competitive advantage</span><span class="kw">Globalization</span><span class="kw">Attrition</span><span class="kw">Innovation</span><span class="kw">Regulatory compliance</span><span class="kw">Learning organization</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 3: KM COMPONENTS -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(255,107,53,0.15);color:var(--accent3)">T3</div>
+      <h2>KM Components — People, Process, Technology</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">Core Framework</div>
+        <p>KM rests on three foundational pillars that must operate in balance. A failure in any one component undermines the entire KM strategy.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4 style="color:var(--accent)">People</h4>
+          <ul>
+            <li>Knowledge workers, subject matter experts</li>
+            <li>Communities of Practice (CoP)</li>
+            <li>KM Champions / Knowledge Officers</li>
+            <li>Culture of sharing, not hoarding</li>
+            <li>Incentive structures for contribution</li>
+            <li>Training and capability building</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent2)">Process</h4>
+          <ul>
+            <li>Knowledge creation processes (R&D, innovation labs)</li>
+            <li>Knowledge capture (post-mortems, retrospectives)</li>
+            <li>Knowledge sharing (reviews, documentation)</li>
+            <li>Knowledge application (reuse in projects)</li>
+            <li>Knowledge audit and governance</li>
+            <li>Continuous improvement cycles</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent3)">Technology</h4>
+          <ul>
+            <li>Knowledge repositories (Confluence, SharePoint)</li>
+            <li>Collaboration tools (Teams, Slack, Jira)</li>
+            <li>AI/ML for knowledge discovery</li>
+            <li>Search and retrieval systems</li>
+            <li>Learning Management Systems (LMS)</li>
+            <li>Expert locator systems</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="label">✓ Exam Tip</div>
+        For 10/16 mark questions on KM components, always provide ONE real industry example for each pillar. Example: Infosys's KM portal "Lex" uses People (knowledge champions), Process (mandatory knowledge contribution policy), and Technology (AI-powered search and curated content).
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-10">10 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">Describe the three components of Knowledge Management with suitable examples from the software industry. (10M)</div>
+          <div class="model-answer">
+            <div class="ma-header">★ Model Answer Structure</div>
+            <h4>Introduction</h4>
+            <p>Knowledge Management is built on three interdependent pillars — People, Process, and Technology. An effective KM system requires all three to be aligned; an imbalance in any component renders the KM strategy ineffective. For instance, sophisticated technology without a knowledge-sharing culture yields empty repositories.</p>
+            <h4>1. People — The Core of KM</h4>
+            <ul>
+              <li><strong>Role:</strong> People are both the primary source and the primary consumer of organizational knowledge.</li>
+              <li><strong>Key roles:</strong> Chief Knowledge Officer (CKO), Knowledge Champions, Subject Matter Experts (SMEs), Communities of Practice (CoPs).</li>
+              <li><strong>Challenges:</strong> Reluctance to share knowledge (knowledge hoarding), cultural resistance, lack of time.</li>
+              <li><strong>Solutions:</strong> Reward systems for knowledge contribution, psychological safety, leadership by example.</li>
+              <li><strong>Example:</strong> Infosys's internal knowledge champions program rewards employees with incentive points for contributing to the knowledge repository, driving a 40% increase in knowledge articles.</li>
+            </ul>
+            <h4>2. Process — Structured Knowledge Flows</h4>
+            <ul>
+              <li><strong>Role:</strong> Processes define how knowledge is created, captured, validated, distributed, and retired.</li>
+              <li><strong>Key processes:</strong> Knowledge creation (R&D, innovation sprints), Knowledge capture (sprint retrospectives, incident post-mortems), Knowledge sharing (lunch-and-learns, tech talks), Knowledge application (reuse libraries), Knowledge auditing (periodic review of repository health).</li>
+              <li><strong>Example:</strong> In agile projects, sprint retrospectives function as a structured KM capture process — the "what worked/what didn't" outputs are documented in Confluence and feed into the next sprint's planning, ensuring lessons learned are institutionalized.</li>
+            </ul>
+            <h4>3. Technology — The Enabler</h4>
+            <ul>
+              <li><strong>Role:</strong> Technology provides the infrastructure to store, search, and distribute knowledge at scale.</li>
+              <li><strong>Key tools:</strong> Confluence/SharePoint (repositories), Jira (process knowledge), Slack/Teams (collaboration), AI-powered search engines, LMS platforms (upskilling), Expert finder systems.</li>
+              <li><strong>Key principle:</strong> Technology should fit the process, not dictate it. Over-reliance on technology without supporting culture/process leads to "shelfware" — tools that are never used effectively.</li>
+              <li><strong>Example:</strong> Microsoft's SharePoint combined with Azure Cognitive Search enables employees to locate relevant documents, experts, and best practices across 200,000+ employees using natural language queries.</li>
+            </ul>
+            <h4>Interdependence — Triangle Model</h4>
+            <p>These three components form a KM Triangle. All three must be balanced: Technology without people = empty databases. People without process = chaotic, inconsistent knowledge sharing. Process without technology = slow, manual, unscalable.</p>
+            <h4>Conclusion</h4>
+            <p>Effective KM requires a holistic strategy that simultaneously cultivates a knowledge-sharing culture (People), establishes systematic knowledge workflows (Process), and deploys appropriate enabling tools (Technology). Organizations that successfully integrate all three components achieve measurable improvements in productivity, innovation rate, and employee retention.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 4: PKM vs OKM -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(0,255,136,0.12);color:var(--green)">T4</div>
+      <h2>Personal KM vs Organizational KM</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <table class="styled-table">
+        <thead>
+          <tr><th>Dimension</th><th>Personal KM (PKM)</th><th>Organizational KM (OKM)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Scope</td><td>Individual knowledge worker</td><td>Enterprise-wide</td></tr>
+          <tr><td>Goal</td><td>Personal productivity and effectiveness</td><td>Org competitiveness and innovation</td></tr>
+          <tr><td>Tools</td><td>Personal wikis, Notion, Obsidian, journals</td><td>Confluence, SharePoint, KM portals</td></tr>
+          <tr><td>Knowledge type</td><td>Primarily tacit — personal insights, skills</td><td>Both tacit (SMEs) and explicit (docs)</td></tr>
+          <tr><td>Governance</td><td>Self-governed — personal choice</td><td>Policy-driven — KM strategies, audits</td></tr>
+          <tr><td>Sharing</td><td>Optional — contributor decides</td><td>Mandatory processes — contribution policies</td></tr>
+          <tr><td>Measurement</td><td>Personal performance metrics</td><td>KM ROI, knowledge reuse rate, CoP engagement</td></tr>
+          <tr><td>Example</td><td>Developer maintaining personal code snippet library</td><td>TCS's iQMS knowledge management portal</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box"><div class="label">✓ Key Insight</div>PKM feeds OKM — when individuals externalize their personal knowledge, it enriches the organizational knowledge base. This is the Externalization phase of SECI.</div>
+    </div>
+  </div>
+
+  <!-- TOPIC 5: KM EVOLUTION -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(255,221,68,0.12);color:var(--gold)">T5</div>
+      <h2>KM Evolution Cycle & KM in CMM Levels</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">KM Lifecycle / Evolution</div>
+        <p>The KM lifecycle describes how knowledge evolves within an organization: <strong>Create → Capture → Organize → Share → Apply → Evaluate → Innovate</strong></p>
+      </div>
+
+      <h3 style="margin:1rem 0 0.8rem;font-size:0.95rem;color:var(--text2)">KM in CMM Maturity Levels</h3>
+      <table class="styled-table">
+        <thead>
+          <tr><th>CMM Level</th><th>Level Name</th><th>KM Characteristics</th><th>KM Activities</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="color:var(--red)">Level 1</td><td>Initial</td><td>Chaotic — knowledge is person-dependent</td><td>No formal KM; knowledge in individuals' heads only</td></tr>
+          <tr><td style="color:var(--yellow)">Level 2</td><td>Repeatable</td><td>Project-level knowledge capture begins</td><td>Basic documentation; lessons learned per project</td></tr>
+          <tr><td style="color:var(--accent)">Level 3</td><td>Defined</td><td>Organization-wide KM processes standardized</td><td>Standard templates; knowledge repositories; CoPs established</td></tr>
+          <tr><td style="color:var(--accent2)">Level 4</td><td>Managed</td><td>KM measured and data-driven</td><td>KM metrics tracked; knowledge reuse rates measured; quality audits</td></tr>
+          <tr><td style="color:var(--green)">Level 5</td><td>Optimizing</td><td>Continuous innovation driven by KM</td><td>KM drives R&D; innovation labs; predictive knowledge analytics; AI-assisted KM</td></tr>
+        </tbody>
+      </table>
+
+      <div class="exam-tip"><span>⚡ Exam Gold:</span> Examiners love questions combining CMM levels with KM. Always include the level name + KM activity + one example. Level 3 (Defined) is most commonly asked — focus on "standardized KM processes across the organization."</div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-10">10 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">Explain how Knowledge Management evolves across CMM maturity levels. (10M)</div>
+          <div class="model-answer">
+            <div class="ma-header">★ Model Answer</div>
+            <h4>Introduction</h4>
+            <p>The Capability Maturity Model (CMM) provides a framework for assessing and improving software process maturity. Knowledge Management evolves in complexity and sophistication as an organization progresses through the five CMM levels, transforming from ad-hoc individual knowledge to organization-wide, data-driven knowledge systems.</p>
+            <h4>Level 1 — Initial (Chaotic KM)</h4>
+            <ul><li>Processes are unpredictable and reactive</li><li>Knowledge resides exclusively in individuals — "tribal knowledge"</li><li>No formal documentation standards or repositories</li><li>Knowledge loss occurs frequently due to attrition</li><li>Example: A startup where only the founding engineer knows the deployment process</li></ul>
+            <h4>Level 2 — Repeatable (Project-Level KM)</h4>
+            <ul><li>Basic project management practices established</li><li>Lessons learned captured per project (though not standardized)</li><li>Status tracking and basic documentation begins</li><li>Knowledge sharing is informal — team meetings, emails</li><li>Example: Project managers maintaining project wikis independently</li></ul>
+            <h4>Level 3 — Defined (Org-Wide KM Standards)</h4>
+            <ul><li>Organization-wide KM processes are standardized and documented</li><li>Central knowledge repository established (Confluence, SharePoint)</li><li>Communities of Practice (CoPs) formally established</li><li>Templates, standards, and guidelines available for all projects</li><li>Example: Infosys's standardized project knowledge capture templates used across all delivery units</li></ul>
+            <h4>Level 4 — Managed (Quantitative KM)</h4>
+            <ul><li>KM processes are measured using quantitative metrics</li><li>Knowledge reuse rates, repository access frequency tracked</li><li>Defect data feeds back into knowledge base for prevention</li><li>Statistical process control applied to KM activities</li><li>Example: Measuring that 65% of projects reuse existing architectural frameworks from the knowledge repository</li></ul>
+            <h4>Level 5 — Optimizing (Continuous KM Innovation)</h4>
+            <ul><li>Focus on continuous process improvement driven by KM insights</li><li>AI/ML applied for knowledge discovery and recommendation</li><li>Innovation labs and R&D driven by organizational knowledge analysis</li><li>Predictive analytics identify knowledge gaps before they become problems</li><li>Example: Microsoft using AI to surface relevant documentation proactively to developers based on their current task context</li></ul>
+            <h4>Conclusion</h4>
+            <p>KM maturity parallels CMM maturity — as organizations improve their processes, they simultaneously enhance their knowledge management capabilities. The transition from Level 2 to Level 3 is most critical, as it moves KM from project-specific to organization-wide practice, enabling consistent quality delivery across all teams and locations.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVISION SHEET M1 -->
+      <div class="revision-sheet" style="margin-top:2rem">
+        <h3>📋 Module 1 — One-Page Revision Sheet</h3>
+        <div class="rev-grid">
+          <div class="rev-item">
+            <h4>Core Definitions</h4>
+            <ul>
+              <li>KM = Create+Capture+Share+Apply knowledge</li>
+              <li>Tacit = experiential, personal, hard to share</li>
+              <li>Explicit = documented, codified, transferable</li>
+              <li>Ba = shared space enabling knowledge creation</li>
+              <li>CoP = Communities of Practice</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>SECI One-liners</h4>
+            <ul>
+              <li>S = Tacit→Tacit (pair programming)</li>
+              <li>E = Tacit→Explicit (writing wikis)</li>
+              <li>C = Explicit→Explicit (aggregating reports)</li>
+              <li>I = Explicit→Tacit (reading runbooks)</li>
+              <li>Spiral goes S→E→C→I→S upward</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>CMM + KM</h4>
+            <ul>
+              <li>L1 = No KM, tribal knowledge</li>
+              <li>L2 = Project-level docs</li>
+              <li>L3 = Org-wide standards, CoPs</li>
+              <li>L4 = Metrics, reuse rates</li>
+              <li>L5 = AI-driven, continuous innovation</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>Key Differentiators</h4>
+            <ul>
+              <li>PKM = individual scope, self-governed</li>
+              <li>OKM = enterprise scope, policy-driven</li>
+              <li>Tech alone ≠ KM (needs People+Process)</li>
+              <li>KM Drivers: internal (attrition) + external (competition)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- MODULE 2: ALM -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="m2" class="module-section">
+  <div class="module-badge badge-m2">Module 2 — Application Lifecycle Management</div>
+  <div class="section-title">ALM — Application Lifecycle Management</div>
+  <div class="section-subtitle">ALM Lifecycle · TFS · Traceability · Visibility · Collaboration · Business-IT Gap</div>
+
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <h3 style="color:var(--accent2)">🔥 High-Probability Topics</h3>
+      <ul>
+        <li>ALM Lifecycle phases — always asked (5/10 mark)</li>
+        <li>TFS (Team Foundation Server) — features and architecture</li>
+        <li>Traceability in ALM — requirements to test</li>
+        <li>Business vs IT gap — bridging strategies</li>
+        <li>Collaboration in distributed ALM environments</li>
+        <li>Visibility in project management</li>
+        <li>ALM vs SDLC — comparison</li>
+      </ul>
+    </div>
+    <div class="analysis-card">
+      <h3 style="color:var(--accent3)">⚠️ Common Mistakes</h3>
+      <ul>
+        <li>Confusing ALM with SDLC — ALM is broader (includes people+tools)</li>
+        <li>Not mentioning TFS specific features in answers</li>
+        <li>Forgetting "Governance" as a phase</li>
+        <li>Describing traceability only as forward — must include backward</li>
+        <li>Missing Business-IT gap as a KM/ALM integration point</li>
+      </ul>
+    </div>
+    <div class="analysis-card">
+      <h3 style="color:var(--green)">📌 Must-Know Keywords</h3>
+      <ul>
+        <li>Work items, changesets, build definitions</li>
+        <li>Requirements traceability matrix (RTM)</li>
+        <li>Forward/backward traceability</li>
+        <li>Dashboards, burn charts, velocity</li>
+        <li>Gated check-in, continuous integration</li>
+        <li>Business-IT alignment, governance</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ALM TOPIC -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(123,47,255,0.15);color:var(--accent2)">T1</div>
+      <h2>ALM Lifecycle — Phases and Architecture</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">Precise Definition</div>
+        <p><strong>Application Lifecycle Management (ALM)</strong> is the continuous process of managing the life of an application through governance, development, and maintenance. It integrates all aspects of software delivery — requirements, development, testing, deployment, and operations — under a unified governance framework, providing full visibility and traceability throughout.</p>
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-label">ALM Lifecycle — Phases</div>
+        <svg viewBox="0 0 700 120" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+          <defs><marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a0a0c0"/></marker></defs>
+          <!-- boxes -->
+          <rect x="5" y="30" width="90" height="60" rx="8" fill="rgba(0,212,255,0.1)" stroke="#00d4ff" stroke-width="1"/>
+          <text x="50" y="56" text-anchor="middle" fill="#00d4ff" font-size="11" font-weight="700">Requirements</text>
+          <text x="50" y="72" text-anchor="middle" fill="#a0a0c0" font-size="9">Elicitation</text>
+          <text x="50" y="84" text-anchor="middle" fill="#a0a0c0" font-size="9">& Management</text>
+          <line x1="95" y1="60" x2="110" y2="60" stroke="#a0a0c0" stroke-width="1" marker-end="url(#arr)"/>
+
+          <rect x="112" y="30" width="90" height="60" rx="8" fill="rgba(123,47,255,0.1)" stroke="#7b2fff" stroke-width="1"/>
+          <text x="157" y="56" text-anchor="middle" fill="#7b2fff" font-size="11" font-weight="700">Architecture</text>
+          <text x="157" y="72" text-anchor="middle" fill="#a0a0c0" font-size="9">Design &</text>
+          <text x="157" y="84" text-anchor="middle" fill="#a0a0c0" font-size="9">Modeling</text>
+          <line x1="202" y1="60" x2="217" y2="60" stroke="#a0a0c0" stroke-width="1" marker-end="url(#arr)"/>
+
+          <rect x="219" y="30" width="90" height="60" rx="8" fill="rgba(255,107,53,0.1)" stroke="#ff6b35" stroke-width="1"/>
+          <text x="264" y="56" text-anchor="middle" fill="#ff6b35" font-size="11" font-weight="700">Development</text>
+          <text x="264" y="72" text-anchor="middle" fill="#a0a0c0" font-size="9">Coding,</text>
+          <text x="264" y="84" text-anchor="middle" fill="#a0a0c0" font-size="9">Code Review</text>
+          <line x1="309" y1="60" x2="324" y2="60" stroke="#a0a0c0" stroke-width="1" marker-end="url(#arr)"/>
+
+          <rect x="326" y="30" width="90" height="60" rx="8" fill="rgba(0,255,136,0.08)" stroke="#00ff88" stroke-width="1"/>
+          <text x="371" y="56" text-anchor="middle" fill="#00ff88" font-size="11" font-weight="700">Testing</text>
+          <text x="371" y="72" text-anchor="middle" fill="#a0a0c0" font-size="9">QA, UAT,</text>
+          <text x="371" y="84" text-anchor="middle" fill="#a0a0c0" font-size="9">Regression</text>
+          <line x1="416" y1="60" x2="431" y2="60" stroke="#a0a0c0" stroke-width="1" marker-end="url(#arr)"/>
+
+          <rect x="433" y="30" width="90" height="60" rx="8" fill="rgba(255,221,68,0.08)" stroke="#ffd700" stroke-width="1"/>
+          <text x="478" y="56" text-anchor="middle" fill="#ffd700" font-size="11" font-weight="700">Deployment</text>
+          <text x="478" y="72" text-anchor="middle" fill="#a0a0c0" font-size="9">Release,</text>
+          <text x="478" y="84" text-anchor="middle" fill="#a0a0c0" font-size="9">Rollout</text>
+          <line x1="523" y1="60" x2="538" y2="60" stroke="#a0a0c0" stroke-width="1" marker-end="url(#arr)"/>
+
+          <rect x="540" y="30" width="90" height="60" rx="8" fill="rgba(170,68,255,0.1)" stroke="#aa44ff" stroke-width="1"/>
+          <text x="585" y="52" text-anchor="middle" fill="#aa44ff" font-size="11" font-weight="700">Operations</text>
+          <text x="585" y="68" text-anchor="middle" fill="#a0a0c0" font-size="9">&amp; Maintenance</text>
+          <text x="585" y="84" text-anchor="middle" fill="#a0a0c0" font-size="9">Monitoring</text>
+
+          <!-- feedback arrow bottom -->
+          <path d="M 630 90 Q 630 115 350 115 Q 70 115 50 90" stroke="#2a2a4a" stroke-width="1.5" fill="none" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+          <text x="350" y="113" text-anchor="middle" fill="#a0a0c0" font-size="9">Continuous Feedback Loop</text>
+        </svg>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-10">10 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">Explain the ALM lifecycle with a diagram. How does ALM differ from SDLC? (10M)</div>
+          <div class="model-answer">
+            <div class="ma-header">★ Model Answer</div>
+            <h4>Introduction</h4>
+            <p>Application Lifecycle Management (ALM) is a comprehensive governance framework that manages the entire life of a software application — from initial conception through development, deployment, and eventual retirement. Unlike SDLC which focuses solely on the development process, ALM encompasses the entire organizational context including people, tools, processes, and governance.</p>
+            <h4>ALM Lifecycle Phases (Draw the diagram)</h4>
+            <ul>
+              <li><strong>1. Requirements Management:</strong> Eliciting, documenting, prioritizing, and tracing stakeholder requirements. Tools: TFS Work Items, JIRA Epics/Stories. Outcome: Approved requirements baseline.</li>
+              <li><strong>2. Architecture &amp; Design:</strong> System architecture, database design, API design, UI/UX prototyping. Tools: Visio, Enterprise Architect. Outcome: Technical design specification.</li>
+              <li><strong>3. Development:</strong> Coding, unit testing, code reviews, version control. Tools: TFS/Git, Visual Studio. Outcome: Tested code in version control.</li>
+              <li><strong>4. Testing:</strong> System testing, integration testing, UAT, performance testing, security testing. Tools: TFS Test Plans, Selenium. Outcome: Signed-off quality software.</li>
+              <li><strong>5. Deployment:</strong> Release planning, build creation, environment configuration, release execution. Tools: Jenkins, TFS Build, Octopus Deploy. Outcome: Live application.</li>
+              <li><strong>6. Operations &amp; Maintenance:</strong> Monitoring, incident management, change requests, patch releases. Tools: SCOM, AppDynamics. Outcome: Stable, optimized application.</li>
+            </ul>
+            <h4>ALM vs SDLC — Key Differences</h4>
+            <ul>
+              <li><strong>Scope:</strong> SDLC covers development phases only; ALM covers the entire application life including post-production.</li>
+              <li><strong>People:</strong> SDLC focuses on development team; ALM includes all stakeholders — business, IT, operations.</li>
+              <li><strong>Tooling:</strong> SDLC may use disparate tools; ALM requires integrated toolchains providing end-to-end traceability.</li>
+              <li><strong>Governance:</strong> SDLC has limited governance focus; ALM includes compliance, audit trails, and change governance.</li>
+              <li><strong>Measurement:</strong> SDLC measures dev metrics (velocity, defects); ALM measures business value metrics (ROI, user adoption).</li>
+            </ul>
+            <h4>Key ALM Properties</h4>
+            <ul>
+              <li><strong>Traceability:</strong> Every requirement traced from inception to test case to deployment</li>
+              <li><strong>Visibility:</strong> Real-time dashboards for all stakeholders</li>
+              <li><strong>Collaboration:</strong> Unified workspace for cross-functional teams</li>
+              <li><strong>Governance:</strong> Audit trails, change control, compliance management</li>
+            </ul>
+            <h4>Conclusion</h4>
+            <p>ALM extends SDLC by providing a unified governance framework that connects business strategy to technical delivery. By integrating requirements, development, testing, and operations under a single platform (like TFS/Azure DevOps), ALM eliminates silos between business and IT, ensuring every line of code delivers measurable business value.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TFS TOPIC -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(0,212,255,0.15);color:var(--accent)">T2</div>
+      <h2>TFS — Team Foundation Server (Azure DevOps)</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">Definition</div>
+        <p><strong>Team Foundation Server (TFS)</strong> — now Azure DevOps Server — is Microsoft's integrated ALM platform providing version control, work item tracking, build automation, test management, and release management in a single unified environment. It serves as the backbone of the Microsoft ALM ecosystem.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4 style="color:var(--accent)">Version Control</h4>
+          <ul>
+            <li>TFVC (Team Foundation Version Control)</li>
+            <li>Git repositories</li>
+            <li>Branch policies and PR reviews</li>
+            <li>Shelvesets for work-in-progress</li>
+            <li>Gated check-in for quality gates</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent2)">Work Item Tracking</h4>
+          <ul>
+            <li>Epics, Features, User Stories, Tasks, Bugs</li>
+            <li>Kanban boards and Scrum boards</li>
+            <li>Backlogs, sprint planning</li>
+            <li>Custom workflows and states</li>
+            <li>Area and iteration paths for org hierarchy</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent3)">Build & Release</h4>
+          <ul>
+            <li>Build definitions (CI pipelines)</li>
+            <li>Automated testing integration</li>
+            <li>Release pipelines (CD)</li>
+            <li>Environment approvals and gates</li>
+            <li>Artifact management</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--green)">Test Management</h4>
+          <ul>
+            <li>Test plans, test suites, test cases</li>
+            <li>Manual and automated test execution</li>
+            <li>Bug filing from test results</li>
+            <li>Test coverage reporting</li>
+            <li>MTM (Microsoft Test Manager) integration</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-5">5 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">Explain the key features of TFS in supporting the ALM process. (5M)</div>
+          <div class="answer">
+            TFS (Team Foundation Server) is Microsoft's unified ALM platform integrating:<br><br>
+            <strong>1. Version Control:</strong> TFVC and Git support with gated check-in ensuring code quality before merging — prevents broken builds from entering the main branch.<br>
+            <strong>2. Work Item Tracking:</strong> Hierarchical work items (Epic → Feature → Story → Task) provide full project visibility. Kanban and Scrum boards enable agile project management.<br>
+            <strong>3. Build Automation (CI):</strong> Automated build definitions trigger on every commit, running unit tests and producing deployable artifacts.<br>
+            <strong>4. Test Management:</strong> Integrated test plans link test cases to requirements, ensuring 100% requirement coverage is measurable.<br>
+            <strong>5. Reporting &amp; Dashboards:</strong> Real-time burn-down charts, velocity reports, and custom queries provide visibility to all stakeholders — developers, managers, and business owners — in a single pane of glass.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRACEABILITY -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(255,221,68,0.12);color:var(--gold)">T3</div>
+      <h2>Traceability, Visibility & Collaboration in ALM</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="info-grid">
+        <div class="info-card">
+          <h4 style="color:var(--accent)">Traceability</h4>
+          <ul>
+            <li><strong>Forward:</strong> Requirement → Design → Code → Test Case → Defect</li>
+            <li><strong>Backward:</strong> Test failure → Code → Requirement (impact analysis)</li>
+            <li>Requirements Traceability Matrix (RTM)</li>
+            <li>Every defect traced to a requirement</li>
+            <li>Ensures no requirement is untested</li>
+            <li>Critical for compliance and audits</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent2)">Visibility</h4>
+          <ul>
+            <li>Real-time dashboards for all roles</li>
+            <li>Sprint burn-down charts</li>
+            <li>Release status tracking</li>
+            <li>Build health indicators</li>
+            <li>Portfolio-level views for executives</li>
+            <li>Team-level views for developers</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent3)">Collaboration</h4>
+          <ul>
+            <li>Shared work item boards across roles</li>
+            <li>Pull request reviews — devs + testers</li>
+            <li>Discussion threads on work items</li>
+            <li>Wiki for team documentation</li>
+            <li>Notification and alert systems</li>
+            <li>Cross-team dependencies management</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:1rem 0 0.6rem;font-size:0.95rem">Business vs IT Gap</h3>
+      <div class="def-box">
+        <div class="label">Business-IT Gap</div>
+        <p>The Business-IT gap refers to the misalignment between what business stakeholders want (business requirements, ROI, user value) and what IT delivers (technical solutions, features). ALM bridges this gap through shared platforms, traceability from business goals to code, and unified reporting.</p>
+      </div>
+
+      <table class="styled-table">
+        <thead><tr><th>Business Perspective</th><th>IT Perspective</th><th>ALM Bridge</th></tr></thead>
+        <tbody>
+          <tr><td>"We need feature X for customers"</td><td>"We have 3 sprints of technical debt"</td><td>Product backlog prioritization, velocity metrics</td></tr>
+          <tr><td>"Is the project on schedule?"</td><td>"Build pipeline is broken"</td><td>Unified dashboards showing business milestones + build status</td></tr>
+          <tr><td>"What's the ROI of this release?"</td><td>"We shipped 47 features"</td><td>Feature-to-business-value traceability, OKR tracking</td></tr>
+          <tr><td>"Why is quality decreasing?"</td><td>"We're under-resourced"</td><td>Defect trend analytics linked to team capacity data</td></tr>
+        </tbody>
+      </table>
+
+      <!-- REVISION SHEET M2 -->
+      <div class="revision-sheet" style="margin-top:2rem">
+        <h3>📋 Module 2 — One-Page Revision Sheet</h3>
+        <div class="rev-grid">
+          <div class="rev-item">
+            <h4>ALM vs SDLC</h4>
+            <ul>
+              <li>ALM = broader (includes operations, governance)</li>
+              <li>SDLC = development phase focus only</li>
+              <li>ALM includes toolchain integration</li>
+              <li>ALM spans from idea to retirement</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>TFS Components</h4>
+            <ul>
+              <li>Work items (Epic→Feature→Story→Task)</li>
+              <li>TFVC/Git version control</li>
+              <li>Build definitions (CI)</li>
+              <li>Release pipelines (CD)</li>
+              <li>Test plans linked to requirements</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>Traceability Types</h4>
+            <ul>
+              <li>Forward: Req → Code → Test</li>
+              <li>Backward: Bug → Code → Req</li>
+              <li>RTM = Requirements Traceability Matrix</li>
+              <li>Ensures no req is untested</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>Key Metrics in ALM</h4>
+            <ul>
+              <li>Requirements coverage %</li>
+              <li>Defect density per module</li>
+              <li>Build success rate</li>
+              <li>Sprint velocity (story points)</li>
+              <li>Test pass/fail rate</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- MODULE 3: SCRUM & AGILE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="m3" class="module-section">
+  <div class="module-badge badge-m3">★★ Module 3 — Scrum & Agile Concepts (HIGH PRIORITY)</div>
+  <div class="section-title">Scrum & Agile Concepts</div>
+  <div class="section-subtitle">Manifesto · Scrum Roles · Events · Artifacts · Sprint · XP · Kanban</div>
+
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <h3 style="color:var(--accent3)">🔥 Highest-Probability Topics</h3>
+      <ul>
+        <li>Agile Manifesto — 4 values + 12 principles (always 2/5 mark)</li>
+        <li>Scrum roles — PO, SM, Dev Team (10/16 mark)</li>
+        <li>Scrum events — Sprint, Planning, Review, Retro, Daily (10/16 mark)</li>
+        <li>Scrum artifacts — Product Backlog, Sprint Backlog, Increment</li>
+        <li>Agile vs Waterfall comparison (5/10 mark)</li>
+        <li>Definition of Done (DoD) vs Definition of Ready (DoR)</li>
+        <li>XP practices — TDD, Pair Programming, CI</li>
+        <li>Kanban — WIP limits, flow, pull system</li>
+      </ul>
+    </div>
+    <div class="analysis-card">
+      <h3 style="color:var(--accent)">⚡ Distinction-Level Topics</h3>
+      <ul>
+        <li>Scrum of Scrums — scaling Scrum</li>
+        <li>SAFe framework overview</li>
+        <li>Nexus framework for scaled Scrum</li>
+        <li>Velocity vs Capacity planning difference</li>
+        <li>Sprint 0 — purpose and activities</li>
+        <li>Technical debt in Agile context</li>
+        <li>Story Points vs hours — why SP are preferred</li>
+      </ul>
+    </div>
+    <div class="analysis-card">
+      <h3 style="color:var(--red)">⚠️ Tricky Areas</h3>
+      <ul>
+        <li>SM is a servant-leader — NOT a project manager</li>
+        <li>PO ≠ Business Analyst — PO owns the backlog</li>
+        <li>Sprint cannot be extended — fixed time-box</li>
+        <li>Sprint Review ≠ Retrospective — different purpose</li>
+        <li>Kanban has no sprints — continuous flow</li>
+        <li>Velocity is in story points, not hours</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- AGILE MANIFESTO -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(255,107,53,0.15);color:var(--accent3)">T1</div>
+      <h2>Agile Manifesto — 4 Values & 12 Principles</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">Definition</div>
+        <p>The Agile Manifesto (2001) is a foundational declaration of values and principles for software development that prioritizes adaptability, customer collaboration, and working software over rigid processes and documentation. It was created by 17 software practitioners at Snowbird, Utah.</p>
+      </div>
+
+      <h3 style="margin:1rem 0 0.6rem;font-size:0.95rem;color:var(--accent)">The 4 Core Values</h3>
+      <table class="styled-table">
+        <thead><tr><th>We Value More...</th><th>Over...</th><th>Exam Insight</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent);font-weight:600">Individuals and interactions</td><td>Processes and tools</td><td>People drive value, not processes alone</td></tr>
+          <tr><td style="color:var(--accent2);font-weight:600">Working software</td><td>Comprehensive documentation</td><td>Delivery over paperwork — but docs still matter</td></tr>
+          <tr><td style="color:var(--accent3);font-weight:600">Customer collaboration</td><td>Contract negotiation</td><td>Ongoing partnership > fixed contracts</td></tr>
+          <tr><td style="color:var(--green);font-weight:600">Responding to change</td><td>Following a plan</td><td>Embrace change even late in development</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:1rem 0 0.6rem;font-size:0.95rem;color:var(--accent)">12 Principles — Grouped for Exam</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4 style="color:var(--accent)">Customer Focus (P1-P3)</h4>
+          <ul>
+            <li>P1: Highest priority — satisfy customer through early continuous delivery</li>
+            <li>P2: Welcome changing requirements, even late in development</li>
+            <li>P3: Deliver working software frequently (weeks, not months)</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent2)">Team & Collaboration (P4-P6)</h4>
+          <ul>
+            <li>P4: Business people and developers work together daily</li>
+            <li>P5: Build projects around motivated individuals; give them environment and trust</li>
+            <li>P6: Face-to-face conversation is most efficient method</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent3)">Technical Excellence (P7-P9)</h4>
+          <ul>
+            <li>P7: Working software is primary measure of progress</li>
+            <li>P8: Sustainable pace — sponsors, developers, users should maintain indefinitely</li>
+            <li>P9: Continuous attention to technical excellence and good design</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--green)">Continuous Improvement (P10-P12)</h4>
+          <ul>
+            <li>P10: Simplicity — art of maximizing work NOT done</li>
+            <li>P11: Best architectures emerge from self-organizing teams</li>
+            <li>P12: Team reflects regularly and adjusts behavior accordingly</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-2">2 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">State the four values of the Agile Manifesto. (2M)</div>
+          <div class="answer">The Agile Manifesto defines four core values: (1) <strong>Individuals and interactions</strong> over processes and tools, (2) <strong>Working software</strong> over comprehensive documentation, (3) <strong>Customer collaboration</strong> over contract negotiation, and (4) <strong>Responding to change</strong> over following a plan. The right side still has value, but the left side is valued more.</div>
+        </div>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-5">5 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">Explain the 12 principles of Agile with relevance to software development. (5M)</div>
+          <div class="answer">
+            <strong>The 12 Agile Principles categorized:</strong><br><br>
+            <strong>Customer Satisfaction:</strong> Highest priority is satisfying the customer through early and continuous delivery of working software. Requirements changes are welcome even late in development to deliver competitive advantage.<br><br>
+            <strong>Delivery Frequency:</strong> Working software delivered frequently in short iterations (2-4 weeks). Working software is the primary measure of progress — not documentation or planning artifacts.<br><br>
+            <strong>Collaboration:</strong> Business stakeholders and developers collaborate daily throughout the project. Face-to-face communication is the most efficient and effective method within a co-located team.<br><br>
+            <strong>Team Empowerment:</strong> Projects are built around motivated individuals given the environment, support, and trust to succeed. Self-organizing teams produce the best architectures and designs.<br><br>
+            <strong>Technical Excellence:</strong> Continuous attention to technical excellence and good design. Simplicity — maximizing the amount of work NOT done — is essential. Teams reflect regularly on becoming more effective and adjust accordingly.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRUM FRAMEWORK -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(0,212,255,0.15);color:var(--accent)">T2</div>
+      <h2>Scrum Framework — Roles, Events, Artifacts</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">Definition</div>
+        <p><strong>Scrum</strong> is a lightweight agile framework for developing complex products, using fixed-length iterations called Sprints (1-4 weeks), three defined roles, five formal events, and three artifacts. Scrum is empirical — based on transparency, inspection, and adaptation.</p>
+      </div>
+
+      <h3 style="margin:1rem 0 0.6rem;font-size:0.95rem;color:var(--accent)">Scrum Roles (Accountabilities)</h3>
+      <table class="styled-table">
+        <thead><tr><th>Role</th><th>Responsibilities</th><th>Common Exam Misconception</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--accent);font-weight:700">Product Owner</td>
+            <td>Owns product backlog; prioritizes items; defines acceptance criteria; maximizes product value; single voice of the customer; ROI responsible</td>
+            <td>PO ≠ Project Manager; PO doesn't manage the team</td>
+          </tr>
+          <tr>
+            <td style="color:var(--accent2);font-weight:700">Scrum Master</td>
+            <td>Servant-leader; removes impediments; facilitates Scrum events; coaches team on Scrum; protects team from external disruptions; no authority over team</td>
+            <td>SM ≠ Team lead; SM has no authority to assign tasks</td>
+          </tr>
+          <tr>
+            <td style="color:var(--accent3);font-weight:700">Development Team</td>
+            <td>3-9 members; cross-functional (dev+QA+UX); self-organizing; collectively responsible for delivery; no sub-teams or titles; owns sprint backlog</td>
+            <td>Team ≠ just developers; testers and designers are part of Dev Team</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:1.2rem 0 0.6rem;font-size:0.95rem;color:var(--accent)">Scrum Events (Time-boxed Ceremonies)</h3>
+      <table class="styled-table">
+        <thead><tr><th>Event</th><th>Time-box</th><th>Purpose</th><th>Attendees</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent);font-weight:600">Sprint</td><td>1-4 weeks (fixed)</td><td>Container for all other events; produce potentially shippable increment</td><td>Entire Scrum team</td><td>Product increment</td></tr>
+          <tr><td style="color:var(--accent2);font-weight:600">Sprint Planning</td><td>≤8 hrs (4-week sprint)</td><td>What can be delivered? How will it be achieved?</td><td>PO + SM + Dev Team</td><td>Sprint backlog + Sprint goal</td></tr>
+          <tr><td style="color:var(--accent3);font-weight:600">Daily Scrum</td><td>15 minutes</td><td>Inspect progress toward Sprint Goal; adapt plan</td><td>Dev Team (SM optional)</td><td>Updated plan for next 24hrs</td></tr>
+          <tr><td style="color:var(--green);font-weight:600">Sprint Review</td><td>≤4 hrs (4-week sprint)</td><td>Inspect the increment; stakeholder feedback; adapt backlog</td><td>Scrum Team + Stakeholders</td><td>Updated product backlog</td></tr>
+          <tr><td style="color:var(--gold);font-weight:600">Sprint Retrospective</td><td>≤3 hrs (4-week sprint)</td><td>Inspect team process; create improvement plan</td><td>Scrum Team</td><td>Actionable improvements</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:1.2rem 0 0.6rem;font-size:0.95rem;color:var(--accent)">Scrum Artifacts</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4 style="color:var(--accent)">Product Backlog</h4>
+          <ul>
+            <li>Ordered list of everything needed in the product</li>
+            <li>Owned by the Product Owner</li>
+            <li>Contains: Epics, Features, User Stories, Bugs, Technical debt</li>
+            <li>Never complete — evolves throughout product life</li>
+            <li>Commitment: Product Goal</li>
+            <li>Refined continuously (backlog grooming)</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent2)">Sprint Backlog</h4>
+          <ul>
+            <li>Selected product backlog items for the sprint</li>
+            <li>Plus plan for delivering them (tasks)</li>
+            <li>Owned by the Development Team</li>
+            <li>Visible, real-time picture of sprint work</li>
+            <li>Updated daily</li>
+            <li>Commitment: Sprint Goal</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent3)">Increment</h4>
+          <ul>
+            <li>Sum of all PBI completed during sprint + all previous</li>
+            <li>Must meet Definition of Done</li>
+            <li>Must be usable — even if PO chooses not to release</li>
+            <li>Each sprint produces at least one increment</li>
+            <li>Commitment: Definition of Done (DoD)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-label">Scrum Framework — Sprint Flow</div>
+        <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+          <defs><marker id="a2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#a0a0c0"/></marker></defs>
+          <!-- Product Backlog -->
+          <rect x="5" y="60" width="110" height="80" rx="8" fill="rgba(0,212,255,0.08)" stroke="#00d4ff" stroke-width="1.5"/>
+          <text x="60" y="90" text-anchor="middle" fill="#00d4ff" font-size="11" font-weight="700">Product</text>
+          <text x="60" y="105" text-anchor="middle" fill="#00d4ff" font-size="11" font-weight="700">Backlog</text>
+          <text x="60" y="125" text-anchor="middle" fill="#a0a0c0" font-size="9">Owned by PO</text>
+          <line x1="115" y1="100" x2="135" y2="100" stroke="#a0a0c0" stroke-width="1.5" marker-end="url(#a2)"/>
+          <text x="125" y="92" text-anchor="middle" fill="#a0a0c0" font-size="8">Sprint</text>
+          <text x="125" y="115" text-anchor="middle" fill="#a0a0c0" font-size="8">Planning</text>
+
+          <!-- Sprint Box -->
+          <rect x="138" y="20" width="340" height="160" rx="10" fill="rgba(123,47,255,0.06)" stroke="#7b2fff" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <text x="308" y="40" text-anchor="middle" fill="#7b2fff" font-size="12" font-weight="700">SPRINT (1–4 Weeks)</text>
+
+          <!-- Sprint Backlog -->
+          <rect x="150" y="55" width="100" height="70" rx="8" fill="rgba(255,107,53,0.1)" stroke="#ff6b35" stroke-width="1"/>
+          <text x="200" y="82" text-anchor="middle" fill="#ff6b35" font-size="10" font-weight="700">Sprint Backlog</text>
+          <text x="200" y="100" text-anchor="middle" fill="#a0a0c0" font-size="9">Selected PBIs</text>
+          <text x="200" y="114" text-anchor="middle" fill="#a0a0c0" font-size="9">+ Task breakdown</text>
+          <line x1="250" y1="90" x2="268" y2="90" stroke="#a0a0c0" stroke-width="1" marker-end="url(#a2)"/>
+
+          <!-- Daily Scrum -->
+          <rect x="270" y="55" width="90" height="70" rx="8" fill="rgba(0,255,136,0.07)" stroke="#00ff88" stroke-width="1"/>
+          <text x="315" y="79" text-anchor="middle" fill="#00ff88" font-size="10" font-weight="700">Daily</text>
+          <text x="315" y="93" text-anchor="middle" fill="#00ff88" font-size="10" font-weight="700">Scrum</text>
+          <text x="315" y="112" text-anchor="middle" fill="#a0a0c0" font-size="9">15 min</text>
+          <line x1="360" y1="90" x2="378" y2="90" stroke="#a0a0c0" stroke-width="1" marker-end="url(#a2)"/>
+
+          <!-- Increment -->
+          <rect x="380" y="55" width="85" height="70" rx="8" fill="rgba(255,221,68,0.08)" stroke="#ffd700" stroke-width="1"/>
+          <text x="422" y="79" text-anchor="middle" fill="#ffd700" font-size="10" font-weight="700">Increment</text>
+          <text x="422" y="97" text-anchor="middle" fill="#a0a0c0" font-size="9">Meets DoD</text>
+          <text x="422" y="111" text-anchor="middle" fill="#a0a0c0" font-size="9">Shippable</text>
+          <line x1="465" y1="90" x2="485" y2="90" stroke="#a0a0c0" stroke-width="1" marker-end="url(#a2)"/>
+
+          <!-- Review + Retro -->
+          <rect x="488" y="40" width="100" height="40" rx="6" fill="rgba(170,68,255,0.1)" stroke="#aa44ff" stroke-width="1"/>
+          <text x="538" y="60" text-anchor="middle" fill="#aa44ff" font-size="10" font-weight="700">Sprint Review</text>
+          <rect x="488" y="90" width="100" height="40" rx="6" fill="rgba(0,204,170,0.1)" stroke="#00ccaa" stroke-width="1"/>
+          <text x="538" y="106" text-anchor="middle" fill="#00ccaa" font-size="10" font-weight="700">Sprint Retro</text>
+
+          <!-- feedback loops -->
+          <path d="M 538 130 Q 538 175 308 175 Q 80 175 60 140" stroke="#2a2a4a" stroke-width="1.5" fill="none" stroke-dasharray="4,3" marker-end="url(#a2)"/>
+          <text x="308" y="185" text-anchor="middle" fill="#a0a0c0" font-size="9">Next Sprint — Continuous Improvement Loop</text>
+        </svg>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-16">16 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Most Likely University Long Question</div>
+          <div class="question">Explain the Scrum framework in detail with roles, events, and artifacts. Include a suitable diagram. (16M)</div>
+          <div class="model-answer">
+            <div class="ma-header">★ Full Model Answer — Write Exactly This in Exam</div>
+            <h4>1. Introduction (3 lines — write this first)</h4>
+            <p>Scrum is an agile framework for developing, delivering, and sustaining complex products in dynamic environments. Created by Ken Schwaber and Jeff Sutherland and formalized in the Scrum Guide (2020), it is built on empiricism — transparency, inspection, and adaptation. Scrum divides work into short, fixed-length iterations called Sprints, enabling teams to deliver value incrementally while continuously adapting to feedback.</p>
+            <h4>2. Pillars of Scrum (mention before roles)</h4>
+            <ul>
+              <li><strong>Transparency:</strong> All aspects of the process must be visible to everyone responsible for the outcome — shared dashboards, public Definition of Done.</li>
+              <li><strong>Inspection:</strong> Scrum artifacts and progress are inspected frequently to detect undesirable variances — Daily Scrum, Sprint Review.</li>
+              <li><strong>Adaptation:</strong> If any aspect deviates outside acceptable limits, the process or material must be adjusted — Sprint Retrospective, backlog refinement.</li>
+            </ul>
+            <h4>3. Scrum Roles (Draw the 3-role diagram)</h4>
+            <ul>
+              <li><strong>Product Owner (PO):</strong> Single accountability for maximizing product value. Owns and orders the Product Backlog. Acts as the voice of the customer and stakeholders. Defines acceptance criteria and Product Goal. PO must be one person — cannot be a committee. Makes final decisions on backlog priority.</li>
+              <li><strong>Scrum Master (SM):</strong> Servant-leader accountable for Scrum effectiveness. Coaches the team on self-management. Facilitates Scrum events. Removes impediments that block the team. Protects the team from external interruptions. Has no authority to assign tasks — operates through influence, not command.</li>
+              <li><strong>Developers (Development Team):</strong> Cross-functional professionals who create the increment. Typically 3-9 members (optimal 5-7). Self-organizing — they decide how to accomplish the work. Collectively responsible for quality. No hierarchy within the team — all equal. Includes all skills needed: coding, testing, UX, DB, security.</li>
+            </ul>
+            <h4>4. Scrum Events (Draw Sprint timeline diagram here)</h4>
+            <ul>
+              <li><strong>Sprint (1-4 weeks, fixed):</strong> The heartbeat of Scrum. Contains all other events. Sprint goal is fixed — scope can be negotiated but Sprint cannot be extended. Each Sprint produces at least one Done Increment.</li>
+              <li><strong>Sprint Planning (≤8 hours for 4-week sprint):</strong> Answers two questions: WHAT can be delivered (Sprint Goal + selected PBIs)? HOW will it be achieved (tasks created)? PO presents top backlog items; team selects items they can commit to.</li>
+              <li><strong>Daily Scrum (15 minutes, same time/place):</strong> Development Team inspects progress toward Sprint Goal. Three classic questions: What did I do yesterday? What will I do today? Any impediments? Purpose: detect risks early, promote communication, update 24-hour plan.</li>
+              <li><strong>Sprint Review (≤4 hours):</strong> Scrum Team + stakeholders inspect the Increment. Team demonstrates working software. Stakeholders provide feedback. Product Backlog is updated based on feedback. NOT a formal sign-off meeting — it's an informal working session.</li>
+              <li><strong>Sprint Retrospective (≤3 hours):</strong> Team inspects itself — people, relationships, processes, tools. Identifies top improvements. Creates a concrete plan to implement at least one improvement in next Sprint. Closes the Sprint.</li>
+            </ul>
+            <h4>5. Scrum Artifacts + Commitments</h4>
+            <ul>
+              <li><strong>Product Backlog (Commitment: Product Goal):</strong> Evolving, ordered list of all work for the product. Refined continuously. Items at top are detailed (Ready); items at bottom are coarse-grained.</li>
+              <li><strong>Sprint Backlog (Commitment: Sprint Goal):</strong> Selected PBIs + plan (tasks). Owned by Dev Team. Visible on Kanban/Scrum board. Updated daily.</li>
+              <li><strong>Increment (Commitment: Definition of Done):</strong> Sum of all completed PBIs meeting DoD. Must be usable. Multiple increments may be created in one Sprint.</li>
+            </ul>
+            <h4>6. Definition of Done vs Definition of Ready</h4>
+            <ul>
+              <li><strong>DoD:</strong> Formal description of state of Increment — code reviewed, unit tested, integration tested, documented, deployed to staging. Shared understanding of "complete."</li>
+              <li><strong>DoR:</strong> Criteria for a PBI to enter a Sprint — independent, estimable, small enough, testable (INVEST criteria).</li>
+            </ul>
+            <h4>7. Advantages of Scrum</h4>
+            <ul>
+              <li>Early and frequent delivery of business value</li>
+              <li>Built-in quality through DoD and frequent testing</li>
+              <li>Stakeholder engagement through Sprint Reviews</li>
+              <li>Adaptability to changing requirements</li>
+              <li>High team morale through self-organization</li>
+            </ul>
+            <h4>8. Conclusion</h4>
+            <p>Scrum provides a simple yet powerful framework for managing complex product development. Its three roles ensure accountability without hierarchy, five events ensure regular inspection and adaptation, and three artifacts ensure transparency of work at every level. Organizations that implement Scrum faithfully report significant improvements in delivery speed, quality, and customer satisfaction. Scrum is not a methodology — it is a framework that provides structure while allowing teams to tailor their specific practices.</p>
+          </div>
+        </div>
+        <div class="write-guide">
+          <h4>✍ How to Write 16M Scrum Answer in Exam</h4>
+          <div class="write-step"><div class="step-num">1</div><p><strong>First sentence:</strong> "Scrum is an agile framework for developing complex products..." — never start with "Scrum is a methodology" (it's not)</p></div>
+          <div class="write-step"><div class="step-num">2</div><p><strong>After intro:</strong> Write 3 pillars (Transparency, Inspection, Adaptation) — 3 lines, gets 2-3 marks</p></div>
+          <div class="write-step"><div class="step-num">3</div><p><strong>Draw Sprint diagram</strong> after roles — a labeled Sprint timeline with all 5 events earns 3-4 marks</p></div>
+          <div class="write-step"><div class="step-num">4</div><p><strong>Add DoD vs DoR table</strong> — distinguishes distinction-level answers</p></div>
+          <div class="write-step"><div class="step-num">5</div><p><strong>Conclude</strong> by mentioning Scrum is a framework, not methodology — examiners notice this</p></div>
+          <div class="warn-box"><div class="label">❌ Common Mark Losers</div>Writing "Scrum Master manages the team" — SM is servant-leader. Writing "Sprint Review = Retrospective" — completely different purposes. Not including time-boxes for events.</div>
+        </div>
+      </div>
+
+      <!-- AGILE VS WATERFALL -->
+      <h3 style="margin:1.5rem 0 0.8rem;font-size:1rem;color:var(--text)">Agile vs Waterfall — Comparison (5M/10M topic)</h3>
+      <table class="styled-table">
+        <thead><tr><th>Dimension</th><th>Agile</th><th>Waterfall</th></tr></thead>
+        <tbody>
+          <tr><td>Requirements</td><td>Evolving, managed in backlog</td><td>Fixed upfront, baseline document</td></tr>
+          <tr><td>Delivery</td><td>Incremental, every sprint</td><td>Single delivery at project end</td></tr>
+          <tr><td>Change management</td><td>Welcome, managed via backlog</td><td>Expensive — requires change control board</td></tr>
+          <tr><td>Testing</td><td>Continuous, every sprint</td><td>Phase after development (late)</td></tr>
+          <tr><td>Customer involvement</td><td>Continuous throughout</td><td>Only at requirements and acceptance</td></tr>
+          <tr><td>Risk management</td><td>Early detection — short cycles</td><td>Late detection — risks materialize at end</td></tr>
+          <tr><td>Documentation</td><td>Just enough, evolving</td><td>Comprehensive, upfront</td></tr>
+          <tr><td>Team structure</td><td>Self-organizing, cross-functional</td><td>Hierarchical, siloed by phase</td></tr>
+          <tr><td>Best for</td><td>Complex, evolving requirements</td><td>Well-defined, stable requirements</td></tr>
+          <tr><td>Failure risk</td><td>Low — course correction each sprint</td><td>High — only discovered at end</td></tr>
+        </tbody>
+      </table>
+
+      <!-- REVISION SHEET M3 -->
+      <div class="revision-sheet" style="margin-top:2rem">
+        <h3>📋 Module 3 — One-Page Revision Sheet</h3>
+        <div class="rev-grid">
+          <div class="rev-item">
+            <h4>Scrum Roles</h4>
+            <ul>
+              <li>PO = owns backlog, maximizes value</li>
+              <li>SM = servant-leader, removes blockers</li>
+              <li>Dev Team = cross-functional, self-organizing</li>
+              <li>SM ≠ PM, PO ≠ BA</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>Events + Time-boxes</h4>
+            <ul>
+              <li>Sprint = 1-4 weeks (fixed!)</li>
+              <li>Planning = ≤8 hrs</li>
+              <li>Daily = 15 min</li>
+              <li>Review = ≤4 hrs (stakeholders!)</li>
+              <li>Retro = ≤3 hrs (team only)</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>Artifacts + Commitments</h4>
+            <ul>
+              <li>Product Backlog → Product Goal</li>
+              <li>Sprint Backlog → Sprint Goal</li>
+              <li>Increment → Definition of Done</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>3 Pillars of Scrum</h4>
+            <ul>
+              <li>Transparency — everything visible</li>
+              <li>Inspection — detect deviations</li>
+              <li>Adaptation — adjust process</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- MODULE 4: CMMI + TFS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="m4" class="module-section">
+  <div class="module-badge badge-m4">Module 4 — CMMI Customization & TFS (LAST PRIORITY)</div>
+  <div class="section-title">CMMI + TFS Integration</div>
+  <div class="section-subtitle">Skim-level coverage — CMMI customization in TFS, Traceability</div>
+
+  <div class="exam-tip"><span>⚠️ Strategy:</span> Module 4 is last priority. Only 5-10 minutes needed. Focus on: (1) CMMI work item types in TFS, (2) traceability chains, (3) CMMI process templates.</div>
+
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(0,255,136,0.12);color:var(--green)">T1</div>
+      <h2>CMMI Customization in TFS — Quick Coverage</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">CMMI in TFS</div>
+        <p>TFS provides a <strong>CMMI process template</strong> alongside Scrum and Agile templates. The CMMI template adds formal work item types, traceability links, and approval workflows needed by organizations seeking CMMI certification.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4 style="color:var(--accent)">CMMI Work Item Types in TFS</h4>
+          <ul>
+            <li>Requirement (not User Story)</li>
+            <li>Change Request</li>
+            <li>Issue (not Bug)</li>
+            <li>Review (formal review records)</li>
+            <li>Risk — formal risk tracking</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent2)">Traceability in CMMI-TFS</h4>
+          <ul>
+            <li>Requirement → Change Request → Issue</li>
+            <li>Requirement → Test Case → Test Result</li>
+            <li>Every requirement has formal review record</li>
+            <li>Full audit trail for compliance</li>
+            <li>Traceability matrix auto-generated</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent3)">CMMI vs Scrum TFS Templates</h4>
+          <ul>
+            <li>CMMI: formal approvals, change requests, risks</li>
+            <li>Scrum: lightweight, user stories, sprint velocity</li>
+            <li>CMMI better for regulated industries</li>
+            <li>Scrum better for fast-paced product dev</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-5">5 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Likely Q (if asked)</div>
+          <div class="question">How is CMMI customized in TFS? Explain traceability in CMMI-TFS. (5M)</div>
+          <div class="answer">
+            TFS supports CMMI through its <strong>CMMI process template</strong>, which provides formal work item types and traceability links beyond those in standard Scrum/Agile templates.<br><br>
+            <strong>CMMI Work Item Types:</strong> Requirements, Change Requests, Issues, Reviews, and Risks — each with formal state workflows and approval gates aligned with CMMI process areas.<br><br>
+            <strong>Traceability Chain:</strong> Requirements → Design documents → Code changesets → Test cases → Test results → Defects. Each link is enforced through TFS work item relationships (Parent-Child, Tested By, Implemented By).<br><br>
+            <strong>Formal Reviews:</strong> The Review work item type captures peer review records with reviewer sign-offs, supporting CMMI's Verification and Validation process areas.<br><br>
+            <strong>Benefit:</strong> Organizations can demonstrate CMMI compliance through TFS's automatically generated traceability reports and audit trails, reducing manual compliance overhead.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- MODULE 5: CLOUD CI/CD -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="m5" class="module-section">
+  <div class="module-badge badge-m5">★★ Module 5 — Agile in Cloud & CI/CD (HIGH PRIORITY)</div>
+  <div class="section-title">Agile Practice in Cloud & CI/CD</div>
+  <div class="section-subtitle">CI/CD Pipelines · Cloud Deployment · DevOps · IaC · Docker · Microservices</div>
+
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <h3 style="color:var(--gold)">🔥 High-Probability Topics</h3>
+      <ul>
+        <li>CI/CD pipeline — stages and tools (10/16 mark)</li>
+        <li>Continuous Integration vs Continuous Delivery vs Continuous Deployment</li>
+        <li>DevOps — definition, lifecycle, culture</li>
+        <li>Infrastructure as Code (IaC)</li>
+        <li>Docker and containerization in Agile</li>
+        <li>Microservices vs Monolithic architecture</li>
+        <li>Cloud deployment models in Agile context</li>
+        <li>Feature flags / feature toggles</li>
+      </ul>
+    </div>
+    <div class="analysis-card">
+      <h3 style="color:var(--accent)">⚠️ Tricky Distinctions</h3>
+      <ul>
+        <li>CI ≠ CD — different automation levels</li>
+        <li>Continuous Delivery ≠ Continuous Deployment</li>
+        <li>DevOps ≠ Agile — DevOps extends Agile into operations</li>
+        <li>Docker container ≠ Virtual Machine</li>
+        <li>Blue-Green vs Canary deployment — different risk strategies</li>
+        <li>IaC: Terraform (infra) vs Ansible (config) — different tools</li>
+      </ul>
+    </div>
+    <div class="analysis-card">
+      <h3 style="color:var(--green)">📌 Must-Know Keywords</h3>
+      <ul>
+        <li>Pipeline, build, test, deploy stages</li>
+        <li>Gated check-in, quality gates</li>
+        <li>Blue-green deployment, canary release</li>
+        <li>Feature flag, toggle, dark launch</li>
+        <li>Infrastructure as Code, idempotent</li>
+        <li>Container orchestration, Kubernetes</li>
+        <li>DORA metrics (deployment frequency, lead time)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CI/CD PIPELINE -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(255,221,68,0.12);color:var(--gold)">T1</div>
+      <h2>CI/CD Pipeline — Continuous Integration, Delivery, Deployment</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">Definitions</div>
+        <p><strong>Continuous Integration (CI):</strong> Practice of automatically building and testing code every time a developer commits to version control, ensuring integration issues are caught immediately.<br>
+        <strong>Continuous Delivery (CD):</strong> Extends CI — automatically preparing every build for release to production, requiring a manual approval step before actual deployment.<br>
+        <strong>Continuous Deployment:</strong> Extends Continuous Delivery — every commit that passes automated tests is automatically deployed to production without any manual intervention.</p>
+      </div>
+
+      <table class="styled-table">
+        <thead><tr><th>Stage</th><th>CI</th><th>Continuous Delivery</th><th>Continuous Deployment</th></tr></thead>
+        <tbody>
+          <tr><td>Code commit</td><td style="color:var(--green)">✓ Automated</td><td style="color:var(--green)">✓ Automated</td><td style="color:var(--green)">✓ Automated</td></tr>
+          <tr><td>Build</td><td style="color:var(--green)">✓ Automated</td><td style="color:var(--green)">✓ Automated</td><td style="color:var(--green)">✓ Automated</td></tr>
+          <tr><td>Unit/Integration tests</td><td style="color:var(--green)">✓ Automated</td><td style="color:var(--green)">✓ Automated</td><td style="color:var(--green)">✓ Automated</td></tr>
+          <tr><td>Staging deployment</td><td style="color:var(--red)">✗ Manual</td><td style="color:var(--green)">✓ Automated</td><td style="color:var(--green)">✓ Automated</td></tr>
+          <tr><td>Production deployment</td><td style="color:var(--red)">✗ Manual</td><td style="color:var(--yellow)">⚠ Manual approval</td><td style="color:var(--green)">✓ Fully automated</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:1.2rem 0 0.6rem;font-size:0.95rem">CI/CD Pipeline Stages</h3>
+      <div class="diagram-box">
+        <div class="diagram-label">CI/CD Pipeline — Complete Flow</div>
+        <svg viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+          <defs><marker id="a3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#a0a0c0"/></marker></defs>
+          <!-- stages -->
+          <rect x="5" y="40" width="75" height="60" rx="7" fill="rgba(0,212,255,0.1)" stroke="#00d4ff" stroke-width="1"/>
+          <text x="42" y="67" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="700">Code</text>
+          <text x="42" y="80" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="700">Commit</text>
+          <text x="42" y="93" text-anchor="middle" fill="#a0a0c0" font-size="8">Git push</text>
+          <line x1="80" y1="70" x2="95" y2="70" stroke="#a0a0c0" stroke-width="1" marker-end="url(#a3)"/>
+
+          <rect x="97" y="40" width="75" height="60" rx="7" fill="rgba(123,47,255,0.1)" stroke="#7b2fff" stroke-width="1"/>
+          <text x="134" y="67" text-anchor="middle" fill="#7b2fff" font-size="10" font-weight="700">Build</text>
+          <text x="134" y="82" text-anchor="middle" fill="#a0a0c0" font-size="8">Compile,</text>
+          <text x="134" y="93" text-anchor="middle" fill="#a0a0c0" font-size="8">Package</text>
+          <line x1="172" y1="70" x2="187" y2="70" stroke="#a0a0c0" stroke-width="1" marker-end="url(#a3)"/>
+
+          <rect x="189" y="40" width="75" height="60" rx="7" fill="rgba(255,107,53,0.1)" stroke="#ff6b35" stroke-width="1"/>
+          <text x="226" y="67" text-anchor="middle" fill="#ff6b35" font-size="10" font-weight="700">Test</text>
+          <text x="226" y="82" text-anchor="middle" fill="#a0a0c0" font-size="8">Unit, Int,</text>
+          <text x="226" y="93" text-anchor="middle" fill="#a0a0c0" font-size="8">Coverage</text>
+          <line x1="264" y1="70" x2="279" y2="70" stroke="#a0a0c0" stroke-width="1" marker-end="url(#a3)"/>
+
+          <rect x="281" y="40" width="75" height="60" rx="7" fill="rgba(0,255,136,0.08)" stroke="#00ff88" stroke-width="1"/>
+          <text x="318" y="64" text-anchor="middle" fill="#00ff88" font-size="10" font-weight="700">Security</text>
+          <text x="318" y="78" text-anchor="middle" fill="#00ff88" font-size="10" font-weight="700">Scan</text>
+          <text x="318" y="93" text-anchor="middle" fill="#a0a0c0" font-size="8">SAST/DAST</text>
+          <line x1="356" y1="70" x2="371" y2="70" stroke="#a0a0c0" stroke-width="1" marker-end="url(#a3)"/>
+
+          <rect x="373" y="40" width="75" height="60" rx="7" fill="rgba(255,221,68,0.08)" stroke="#ffd700" stroke-width="1"/>
+          <text x="410" y="67" text-anchor="middle" fill="#ffd700" font-size="10" font-weight="700">Staging</text>
+          <text x="410" y="82" text-anchor="middle" fill="#a0a0c0" font-size="8">Deploy to</text>
+          <text x="410" y="93" text-anchor="middle" fill="#a0a0c0" font-size="8">UAT env</text>
+          <line x1="448" y1="70" x2="463" y2="70" stroke="#a0a0c0" stroke-width="1" marker-end="url(#a3)"/>
+
+          <rect x="465" y="40" width="80" height="60" rx="7" fill="rgba(170,68,255,0.1)" stroke="#aa44ff" stroke-width="1"/>
+          <text x="505" y="64" text-anchor="middle" fill="#aa44ff" font-size="10" font-weight="700">Approval</text>
+          <text x="505" y="78" text-anchor="middle" fill="#aa44ff" font-size="10" font-weight="700">Gate</text>
+          <text x="505" y="93" text-anchor="middle" fill="#a0a0c0" font-size="8">Manual / Auto</text>
+          <line x1="545" y1="70" x2="560" y2="70" stroke="#a0a0c0" stroke-width="1" marker-end="url(#a3)"/>
+
+          <rect x="562" y="40" width="100" height="60" rx="7" fill="rgba(0,204,170,0.1)" stroke="#00ccaa" stroke-width="1"/>
+          <text x="612" y="64" text-anchor="middle" fill="#00ccaa" font-size="10" font-weight="700">Production</text>
+          <text x="612" y="78" text-anchor="middle" fill="#00ccaa" font-size="10" font-weight="700">Deploy</text>
+          <text x="612" y="93" text-anchor="middle" fill="#a0a0c0" font-size="8">Blue-green/Canary</text>
+
+          <!-- CI bracket -->
+          <line x1="5" y1="20" x2="264" y2="20" stroke="rgba(0,212,255,0.4)" stroke-width="1"/>
+          <text x="135" y="14" text-anchor="middle" fill="rgba(0,212,255,0.7)" font-size="9">← Continuous Integration →</text>
+          <!-- CD bracket -->
+          <line x1="5" y1="125" x2="544" y2="125" stroke="rgba(0,255,136,0.4)" stroke-width="1"/>
+          <text x="275" y="138" text-anchor="middle" fill="rgba(0,255,136,0.7)" font-size="9">← Continuous Delivery →</text>
+          <!-- CDeployment bracket -->
+          <line x1="562" y1="125" x2="662" y2="125" stroke="rgba(170,68,255,0.4)" stroke-width="1"/>
+          <text x="612" y="138" text-anchor="middle" fill="rgba(170,68,255,0.7)" font-size="9">CD</text>
+        </svg>
+      </div>
+
+      <h3 style="margin:1.2rem 0 0.6rem;font-size:0.95rem">Deployment Strategies</h3>
+      <table class="styled-table">
+        <thead><tr><th>Strategy</th><th>Mechanism</th><th>Risk</th><th>Rollback</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent);font-weight:600">Blue-Green</td><td>Two identical environments; traffic switched from Blue (current) to Green (new)</td><td>Low — instant switchback</td><td>Instant — switch traffic back to Blue</td></tr>
+          <tr><td style="color:var(--accent2);font-weight:600">Canary</td><td>New version deployed to small % of users (5-10%); gradually increased if healthy</td><td>Very low — only small % affected</td><td>Route 100% back to stable version</td></tr>
+          <tr><td style="color:var(--accent3);font-weight:600">Rolling</td><td>New version deployed to one server at a time while others remain on old version</td><td>Medium — mixed versions briefly</td><td>Complex — requires rolling back each server</td></tr>
+          <tr><td style="color:var(--green);font-weight:600">Feature Flag</td><td>New code deployed but feature disabled by default; enabled per user/group via config</td><td>Minimal — code is live but feature off</td><td>Toggle flag off immediately</td></tr>
+        </tbody>
+      </table>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-16">16 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Long Q</div>
+          <div class="question">Explain CI/CD pipeline in Agile development with suitable diagram and deployment strategies. (16M)</div>
+          <div class="model-answer">
+            <div class="ma-header">★ Model Answer Structure</div>
+            <h4>1. Introduction</h4>
+            <p>Continuous Integration and Continuous Delivery/Deployment (CI/CD) form the technical backbone of Agile software delivery. By automating the build, test, and release pipeline, CI/CD enables development teams to deliver high-quality software in short, rapid cycles aligned with Agile sprint cadence. CI/CD transforms software delivery from a manual, error-prone process into a reliable, automated assembly line.</p>
+            <h4>2. Continuous Integration (CI)</h4>
+            <ul>
+              <li><strong>Definition:</strong> Automated integration of code changes from multiple developers into a shared repository several times per day</li>
+              <li><strong>Key Practices:</strong> Single source of truth (main branch), automated builds on every commit, automated unit and integration tests, immediate feedback on failures</li>
+              <li><strong>Tools:</strong> Jenkins, GitLab CI, GitHub Actions, Azure DevOps Pipelines</li>
+              <li><strong>Benefits:</strong> Eliminates "integration hell," detects defects immediately, maintains always-buildable codebase</li>
+              <li><strong>CI Rule:</strong> If build breaks, fixing it is highest priority — team cannot commit new code until build is green</li>
+            </ul>
+            <h4>3. Continuous Delivery</h4>
+            <ul>
+              <li><strong>Definition:</strong> Extends CI by automatically deploying every successful build to a staging environment, making it ready for production deployment at any time</li>
+              <li><strong>Manual gate:</strong> Business decision on when to release, not technical — technology is always ready</li>
+              <li><strong>Stages added:</strong> Automated UAT, performance testing, security scanning, staging deployment</li>
+              <li><strong>Benefit:</strong> Deployment becomes routine and low-risk rather than a high-stress event</li>
+            </ul>
+            <h4>4. Continuous Deployment</h4>
+            <ul>
+              <li><strong>Definition:</strong> Fully automated — every commit passing all tests is automatically deployed to production</li>
+              <li><strong>Requires:</strong> Comprehensive automated test suite (>90% coverage), feature flags for risk management, robust monitoring and alerting</li>
+              <li><strong>Used by:</strong> Netflix, Amazon, Facebook — deploy thousands of times per day</li>
+            </ul>
+            <h4>5. Pipeline Stages (Draw diagram here)</h4>
+            <p>Code Commit → Source Control (Git) → Build Server (compile, package) → Automated Testing (unit, integration, regression) → Security Scan (SAST, DAST) → Artifact Repository → Staging Deploy → Performance Testing → Approval Gate → Production Deploy</p>
+            <h4>6. Deployment Strategies</h4>
+            <ul>
+              <li><strong>Blue-Green:</strong> Two identical production environments; instant switchover; zero downtime; high cost (double infrastructure)</li>
+              <li><strong>Canary:</strong> Gradual traffic shift (1% → 10% → 50% → 100%); real production validation with limited blast radius</li>
+              <li><strong>Rolling:</strong> Update instances one by one; no downtime; temporary mixed versions</li>
+              <li><strong>Feature Flags:</strong> Decouple deployment from release; enable A/B testing; instant rollback without re-deployment</li>
+            </ul>
+            <h4>7. DORA Metrics — Measuring CI/CD Effectiveness</h4>
+            <ul>
+              <li><strong>Deployment Frequency:</strong> Elite = multiple per day; High = daily; Medium = weekly</li>
+              <li><strong>Lead Time for Changes:</strong> Time from commit to production — Elite teams: under 1 hour</li>
+              <li><strong>Change Failure Rate:</strong> % of deployments causing failures — Elite: 0-15%</li>
+              <li><strong>Time to Restore Service:</strong> Recovery from incidents — Elite: under 1 hour</li>
+            </ul>
+            <h4>8. CI/CD in Agile Context</h4>
+            <p>CI/CD aligns perfectly with Agile's sprint cadence. Each sprint produces a potentially releasable increment; CI/CD ensures that increment is always deployment-ready. Sprint velocity improves as developers spend less time on manual integration and more time on feature development.</p>
+            <h4>9. Conclusion</h4>
+            <p>CI/CD is not merely a toolchain — it is a cultural shift toward engineering excellence. When implemented effectively, CI/CD reduces lead time from days to hours, decreases change failure rates, and enables teams to respond to customer feedback within hours rather than weeks, fulfilling the Agile promise of continuous value delivery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEVOPS -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(0,212,255,0.15);color:var(--accent)">T2</div>
+      <h2>DevOps — Culture, Lifecycle & Agile Integration</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">Definition</div>
+        <p><strong>DevOps</strong> is a cultural and technical practice that unifies software Development (Dev) and IT Operations (Ops), enabling organizations to deliver applications faster and more reliably through automation, collaboration, and continuous feedback. DevOps extends Agile beyond the development team to include the entire delivery lifecycle including operations.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4 style="color:var(--accent)">DevOps Lifecycle (CALMS)</h4>
+          <ul>
+            <li><strong>Culture:</strong> Shared responsibility, no blame culture</li>
+            <li><strong>Automation:</strong> Eliminate manual processes via CI/CD, IaC</li>
+            <li><strong>Lean:</strong> Eliminate waste, optimize flow</li>
+            <li><strong>Measurement:</strong> DORA metrics, SLOs, error budgets</li>
+            <li><strong>Sharing:</strong> Knowledge sharing, transparency</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent2)">Infrastructure as Code (IaC)</h4>
+          <ul>
+            <li>Managing infra through code (not manual config)</li>
+            <li>Tools: Terraform, Ansible, CloudFormation</li>
+            <li>Benefits: versioned, repeatable, consistent</li>
+            <li>Idempotent — same result every execution</li>
+            <li>Enables environment parity (dev=staging=prod)</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent3)">Containerization</h4>
+          <ul>
+            <li>Docker: package app + dependencies in container</li>
+            <li>Container ≠ VM (lighter, faster, portable)</li>
+            <li>Kubernetes: orchestrates containers at scale</li>
+            <li>"Works on my machine" problem eliminated</li>
+            <li>Microservices deploy independently in containers</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-10">10 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">Describe DevOps and explain how it supports Agile delivery. Compare Microservices and Monolithic architectures. (10M)</div>
+          <div class="model-answer">
+            <div class="ma-header">★ Model Answer</div>
+            <h4>DevOps Definition and Culture</h4>
+            <p>DevOps unifies development and operations teams around shared goals of faster delivery and higher reliability. It extends the Agile principle of cross-functional collaboration beyond the sprint team to include infrastructure, security, and operations. The CALMS framework (Culture, Automation, Lean, Measurement, Sharing) defines DevOps maturity.</p>
+            <h4>DevOps + Agile Integration</h4>
+            <ul>
+              <li>Agile manages the development cycle (sprints, backlog, ceremonies)</li>
+              <li>DevOps manages the delivery pipeline (CI/CD, monitoring, ops)</li>
+              <li>Together they create a continuous feedback loop from idea → production → user feedback → new backlog items</li>
+              <li>Agile without DevOps: teams build fast but deploy slowly. DevOps without Agile: fast delivery of wrong features.</li>
+            </ul>
+            <h4>Microservices vs Monolithic Architecture</h4>
+            <table class="styled-table">
+              <thead><tr><th>Dimension</th><th>Monolithic</th><th>Microservices</th></tr></thead>
+              <tbody>
+                <tr><td>Structure</td><td>Single deployable unit containing all functionality</td><td>Suite of small, independently deployable services</td></tr>
+                <tr><td>Deployment</td><td>Entire application deployed for any change</td><td>Each service deployed independently</td></tr>
+                <tr><td>Scalability</td><td>Scale entire application — wasteful</td><td>Scale individual services based on demand</td></tr>
+                <tr><td>Technology</td><td>Single technology stack throughout</td><td>Each service can use different tech stack</td></tr>
+                <tr><td>Failure impact</td><td>Single bug can bring down entire system</td><td>Failure isolated to one service</td></tr>
+                <tr><td>Team alignment</td><td>Large teams sharing single codebase — merge conflicts</td><td>Small teams own individual services (Conway's Law)</td></tr>
+                <tr><td>Best for</td><td>Small apps, early-stage startups, simple domains</td><td>Large, complex systems with multiple domains</td></tr>
+              </tbody>
+            </table>
+            <h4>Conclusion</h4>
+            <p>DevOps + Agile + Microservices form the modern software delivery trifecta. Agile structures the work, DevOps automates the delivery, and Microservices enable independent team autonomy. Organizations adopting all three consistently achieve DORA Elite performance metrics.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVISION SHEET M5 -->
+      <div class="revision-sheet" style="margin-top:2rem">
+        <h3>📋 Module 5 — One-Page Revision Sheet</h3>
+        <div class="rev-grid">
+          <div class="rev-item">
+            <h4>CI vs CD Distinction</h4>
+            <ul>
+              <li>CI = auto build + test on commit</li>
+              <li>Cont. Delivery = ready for prod (manual gate)</li>
+              <li>Cont. Deployment = auto to prod, no gate</li>
+              <li>CI is subset of CD is subset of CDeploy</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>Deployment Strategies</h4>
+            <ul>
+              <li>Blue-Green = dual env, instant switch</li>
+              <li>Canary = % traffic, gradual rollout</li>
+              <li>Feature Flag = code live, feature off</li>
+              <li>Rolling = one server at a time</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>DORA Metrics</h4>
+            <ul>
+              <li>Deployment Frequency (elite: multi/day)</li>
+              <li>Lead Time for Changes (elite: &lt;1hr)</li>
+              <li>Change Failure Rate (elite: &lt;15%)</li>
+              <li>Time to Restore (elite: &lt;1hr)</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>DevOps = CALMS</h4>
+            <ul>
+              <li>C = Culture (shared responsibility)</li>
+              <li>A = Automation (CI/CD, IaC)</li>
+              <li>L = Lean (reduce waste)</li>
+              <li>M = Measurement (metrics)</li>
+              <li>S = Sharing (knowledge)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- MODULE 6: METRICS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="m6" class="module-section">
+  <div class="module-badge badge-m6">★★ Module 6 — Agile Metrics & Product Development</div>
+  <div class="section-title">Agile Metrics & Product Development</div>
+  <div class="section-subtitle">Velocity · Burn-down · Burn-up · Code Coverage · Bug Trend · FDD</div>
+
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <h3 style="color:var(--purple)">🔥 High-Probability Topics</h3>
+      <ul>
+        <li>Velocity — definition, calculation, use in planning (5/10 mark)</li>
+        <li>Burn-down chart — reading and drawing (always asked, 5/10/16 mark)</li>
+        <li>Burn-up chart vs Burn-down — difference (5 mark)</li>
+        <li>Code coverage — types and importance</li>
+        <li>Bug trend analysis — reading charts</li>
+        <li>FDD — Feature Driven Development — practices</li>
+        <li>Technical debt in metrics context</li>
+      </ul>
+    </div>
+    <div class="analysis-card">
+      <h3 style="color:var(--accent3)">⚠️ Tricky Areas</h3>
+      <ul>
+        <li>Velocity ≠ speed — it's story points per sprint</li>
+        <li>Burn-down goes down; burn-up shows both done and total</li>
+        <li>Code coverage ≠ quality — only measures execution, not correctness</li>
+        <li>FDD ≠ Scrum — feature teams, not sprint teams</li>
+        <li>Bug trend: increasing bugs in late sprints = systemic issue</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- VELOCITY -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(170,68,255,0.15);color:var(--purple)">T1</div>
+      <h2>Velocity — Measurement & Sprint Planning</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">Definition</div>
+        <p><strong>Velocity</strong> is an Agile metric that measures the amount of work (in story points) a Development Team completes in a single Sprint. It is used for sprint capacity planning and release forecasting, not as a performance comparison metric between teams.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4 style="color:var(--purple)">Calculating Velocity</h4>
+          <ul>
+            <li>Count only COMPLETED stories (meeting DoD)</li>
+            <li>Formula: Velocity = Sum of SP of completed PBIs</li>
+            <li>Average over 3 sprints for planning: (S1+S2+S3)/3</li>
+            <li>Do NOT include partially done stories</li>
+            <li>Example: Sprint 1=40, Sprint 2=38, Sprint 3=42 → Avg=40SP</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent)">Using Velocity</h4>
+          <ul>
+            <li>Capacity planning: commit only up to velocity in next sprint</li>
+            <li>Release forecasting: backlog remaining ÷ avg velocity = sprints needed</li>
+            <li>Not for team comparison — different scales</li>
+            <li>Not for performance management — disincentivizes quality</li>
+            <li>Velocity naturally increases as team matures</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent2)">Velocity Variation Causes</h4>
+          <ul>
+            <li>Team member absence / illness</li>
+            <li>Technical impediments (blocked by other teams)</li>
+            <li>Scope creep within sprint</li>
+            <li>Underestimation of story complexity</li>
+            <li>Over-ambitious sprint commitment</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-2">2 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">What is velocity in Agile? How is it calculated? (2M)</div>
+          <div class="answer">Velocity is the sum of story points of all Product Backlog Items (PBIs) that a Development Team completes in a Sprint, measured only for items meeting the Definition of Done. It is calculated by summing story points of fully completed stories per sprint, then averaging over the last 3 sprints for planning purposes. Example: if Sprint 1=40SP, Sprint 2=35SP, Sprint 3=45SP, then average velocity = 40SP, used to plan the next sprint commitment.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BURN CHARTS -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(0,212,255,0.15);color:var(--accent)">T2</div>
+      <h2>Burn-Down & Burn-Up Charts</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="info-grid">
+        <div class="info-card">
+          <h4 style="color:var(--accent)">Burn-Down Chart</h4>
+          <ul>
+            <li>Shows work REMAINING over time</li>
+            <li>Y-axis: Story Points remaining</li>
+            <li>X-axis: Sprint days</li>
+            <li>Ideal line: straight diagonal from total → 0</li>
+            <li>Actual line above ideal = team behind</li>
+            <li>Actual line below ideal = team ahead</li>
+            <li>Flat line = blocked / no progress</li>
+            <li>Upward spike = scope added mid-sprint</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent2)">Burn-Up Chart</h4>
+          <ul>
+            <li>Shows work COMPLETED over time</li>
+            <li>Two lines: Total scope + Completed work</li>
+            <li>Gap between lines = remaining work</li>
+            <li>Advantage: shows scope changes explicitly</li>
+            <li>When completed line hits total line = done</li>
+            <li>Rising total line = scope increase</li>
+            <li>Better for release-level planning</li>
+            <li>More transparent for stakeholders</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="styled-table">
+        <thead><tr><th>Dimension</th><th>Burn-Down</th><th>Burn-Up</th></tr></thead>
+        <tbody>
+          <tr><td>Shows</td><td>Work remaining (decreasing)</td><td>Work completed (increasing)</td></tr>
+          <tr><td>Scope changes</td><td>Not clearly visible</td><td>Clearly shows scope increase as rising total line</td></tr>
+          <tr><td>Best for</td><td>Sprint-level tracking</td><td>Release-level planning and stakeholder reporting</td></tr>
+          <tr><td>Lines</td><td>One actual + one ideal line</td><td>Two lines: total scope + completed work</td></tr>
+          <tr><td>Done when</td><td>Actual line reaches zero</td><td>Completed line reaches total scope line</td></tr>
+        </tbody>
+      </table>
+
+      <div class="diagram-box">
+        <div class="diagram-label">Burn-Down Chart — Reading Guide</div>
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px">
+          <!-- axes -->
+          <line x1="50" y1="20" x2="50" y2="180" stroke="#2a2a4a" stroke-width="1.5"/>
+          <line x1="50" y1="180" x2="380" y2="180" stroke="#2a2a4a" stroke-width="1.5"/>
+          <!-- Y labels -->
+          <text x="40" y="25" text-anchor="end" fill="#a0a0c0" font-size="10">100</text>
+          <text x="40" y="65" text-anchor="end" fill="#a0a0c0" font-size="10">75</text>
+          <text x="40" y="105" text-anchor="end" fill="#a0a0c0" font-size="10">50</text>
+          <text x="40" y="145" text-anchor="end" fill="#a0a0c0" font-size="10">25</text>
+          <text x="40" y="183" text-anchor="end" fill="#a0a0c0" font-size="10">0</text>
+          <!-- X labels -->
+          <text x="50" y="197" text-anchor="middle" fill="#a0a0c0" font-size="9">D1</text>
+          <text x="115" y="197" text-anchor="middle" fill="#a0a0c0" font-size="9">D4</text>
+          <text x="180" y="197" text-anchor="middle" fill="#a0a0c0" font-size="9">D7</text>
+          <text x="245" y="197" text-anchor="middle" fill="#a0a0c0" font-size="9">D10</text>
+          <text x="310" y="197" text-anchor="middle" fill="#a0a0c0" font-size="9">D13</text>
+          <text x="375" y="197" text-anchor="middle" fill="#a0a0c0" font-size="9">D15</text>
+          <!-- Ideal line -->
+          <line x1="50" y1="25" x2="375" y2="180" stroke="rgba(0,212,255,0.4)" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <!-- Actual line (above ideal = behind) -->
+          <polyline points="50,25 85,50 115,90 150,95 180,120 210,140 245,145 280,155 310,165 340,170 375,178" fill="none" stroke="#ff6b35" stroke-width="2"/>
+          <!-- Labels -->
+          <text x="200" y="60" fill="rgba(0,212,255,0.7)" font-size="10">Ideal line</text>
+          <text x="285" y="135" fill="#ff6b35" font-size="10">Actual</text>
+          <text x="160" y="85" fill="#ff4466" font-size="9">Behind schedule</text>
+          <!-- axis labels -->
+          <text x="215" y="215" text-anchor="middle" fill="#a0a0c0" font-size="10">Sprint Days</text>
+          <text x="15" y="105" text-anchor="middle" fill="#a0a0c0" font-size="10" transform="rotate(-90,15,105)">Story Points</text>
+        </svg>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-10">10 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">Explain burn-down and burn-up charts with diagrams. When would you prefer a burn-up chart over burn-down? (10M)</div>
+          <div class="model-answer">
+            <div class="ma-header">★ Model Answer</div>
+            <h4>Introduction</h4>
+            <p>Burn charts are Agile progress visualization tools that provide teams and stakeholders with at-a-glance understanding of sprint and release progress. The two primary types — Burn-Down and Burn-Up — display the same underlying data from different perspectives, each suited for different audiences and contexts.</p>
+            <h4>Burn-Down Chart</h4>
+            <ul>
+              <li><strong>Definition:</strong> Graphical representation of work remaining over time in a sprint or release</li>
+              <li><strong>Axes:</strong> X-axis = time (days); Y-axis = story points remaining</li>
+              <li><strong>Ideal line:</strong> Straight diagonal from Sprint total SP to 0 — represents perfect, linear progress</li>
+              <li><strong>Actual line:</strong> Team's actual remaining work updated daily</li>
+              <li><strong>Interpretation:</strong> Actual above ideal = behind schedule; actual below ideal = ahead; flat line = blocked; sudden rise = scope added</li>
+              <li><strong>Use:</strong> Sprint-level daily tracking by Development Team and Scrum Master</li>
+            </ul>
+            <h4>Burn-Up Chart (Draw here)</h4>
+            <ul>
+              <li><strong>Definition:</strong> Shows two lines — total scope and completed work — over time</li>
+              <li><strong>Axes:</strong> X-axis = time; Y-axis = story points</li>
+              <li><strong>Two lines:</strong> Rising "Work Done" line + Flat (or changing) "Total Scope" line</li>
+              <li><strong>Done when:</strong> Work Done line meets Total Scope line</li>
+              <li><strong>Key advantage:</strong> Scope changes are explicitly visible — when scope increases, the Total line rises, making the cause of delay immediately apparent to stakeholders</li>
+            </ul>
+            <h4>When to Prefer Burn-Up Over Burn-Down</h4>
+            <ul>
+              <li>When scope changes are frequent — stakeholders can see why timeline extended</li>
+              <li>For release-level reporting to executives — two-line chart tells a richer story</li>
+              <li>When team wants to demonstrate accomplishment (completed work visible)</li>
+              <li>When distinguishing between delay due to slow progress vs delay due to scope addition</li>
+              <li>Agile projects with evolving requirements benefit most from Burn-Up charts</li>
+            </ul>
+            <h4>Conclusion</h4>
+            <p>Both charts are complementary tools. Teams typically use Burn-Down for daily sprint tracking (simple, single-line view of remaining work) and Burn-Up for stakeholder reporting (shows both progress and scope change transparency). The choice depends on the audience and what information needs to be communicated.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CODE COVERAGE + BUG TREND -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(255,107,53,0.15);color:var(--accent3)">T3</div>
+      <h2>Code Coverage, Bug Trend & FDD</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="info-grid">
+        <div class="info-card">
+          <h4 style="color:var(--accent)">Code Coverage</h4>
+          <ul>
+            <li><strong>Definition:</strong> % of source code executed by automated tests</li>
+            <li><strong>Statement coverage:</strong> % of statements executed</li>
+            <li><strong>Branch coverage:</strong> % of decision branches tested</li>
+            <li><strong>Path coverage:</strong> % of all execution paths tested</li>
+            <li><strong>Target:</strong> 80%+ considered good; 100% not always practical</li>
+            <li><strong>Caution:</strong> High coverage ≠ quality tests</li>
+            <li><strong>Tools:</strong> JaCoCo, Istanbul, SonarQube</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent2)">Bug Trend Analysis</h4>
+          <ul>
+            <li>Tracks bugs found vs bugs fixed over time</li>
+            <li>Healthy: found ≤ fixed (bugs converging to 0)</li>
+            <li>Unhealthy: found &gt; fixed (diverging — need more QA)</li>
+            <li>Phase-based: bugs should reduce as sprint progresses</li>
+            <li>Spike mid-sprint = new feature introduced defects</li>
+            <li>Late spike = systemic testing gap</li>
+            <li>Used in release readiness decisions</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent3)">FDD — Feature Driven Development</h4>
+          <ul>
+            <li>Agile model focused on feature delivery</li>
+            <li>5 activities: Develop Model, Build Feature List, Plan by Feature, Design by Feature, Build by Feature</li>
+            <li>Feature teams own a feature end-to-end</li>
+            <li>Two-week feature iterations</li>
+            <li>Chief Programmer + Class Owner model</li>
+            <li>Best for large teams (100+ developers)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-5">5 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">Explain Feature Driven Development (FDD) and its five activities. (5M)</div>
+          <div class="answer">
+            <strong>FDD (Feature Driven Development)</strong> is an iterative, model-driven Agile methodology that organizes development around client-valued features (short functional requirements in form: "&lt;action&gt; the &lt;result&gt; &lt;by|for|of|to&gt; a &lt;object&gt;").<br><br>
+            <strong>Five FDD Activities:</strong><br>
+            <strong>1. Develop an Overall Model:</strong> Domain experts and developers jointly build a high-level object model of the problem domain.<br>
+            <strong>2. Build a Feature List:</strong> All features are identified and organized into feature sets and subject areas — typically hundreds of features for large systems.<br>
+            <strong>3. Plan by Feature:</strong> Development plan created based on feature sets; feature teams assigned; order determined by dependency and business priority.<br>
+            <strong>4. Design by Feature:</strong> Chief Programmer leads design of a small batch of features (typically 2-week design iteration); class owners produce sequence diagrams and design packages.<br>
+            <strong>5. Build by Feature:</strong> Class owners implement their designs; unit tests written and code inspected; completed features are promoted to the main build.<br><br>
+            <strong>Key distinction:</strong> FDD uses Class Ownership (individual developers own and are responsible for specific classes), unlike Scrum's collective code ownership.
+          </div>
+        </div>
+      </div>
+
+      <!-- REVISION SHEET M6 -->
+      <div class="revision-sheet" style="margin-top:2rem">
+        <h3>📋 Module 6 — One-Page Revision Sheet</h3>
+        <div class="rev-grid">
+          <div class="rev-item">
+            <h4>Velocity</h4>
+            <ul>
+              <li>= SP completed per sprint</li>
+              <li>Only count fully Done stories</li>
+              <li>Average 3 sprints for planning</li>
+              <li>Never compare teams' velocity</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>Burn Charts</h4>
+            <ul>
+              <li>Down = remaining work (↓)</li>
+              <li>Up = completed + total scope</li>
+              <li>Above ideal = behind</li>
+              <li>Flat = blocked</li>
+              <li>Spike up = scope added</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>Code Coverage</h4>
+            <ul>
+              <li>Statement, Branch, Path types</li>
+              <li>80%+ is target</li>
+              <li>High coverage ≠ quality tests</li>
+              <li>Tools: JaCoCo, SonarQube</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>FDD 5 Activities</h4>
+            <ul>
+              <li>1. Develop Overall Model</li>
+              <li>2. Build Feature List</li>
+              <li>3. Plan by Feature</li>
+              <li>4. Design by Feature</li>
+              <li>5. Build by Feature</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- MODULE 7: AGILE PROJECT MANAGEMENT -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="m7" class="module-section">
+  <div class="module-badge badge-m7">★★ Module 7 — Agile Project Management</div>
+  <div class="section-title">Agile Project Management</div>
+  <div class="section-subtitle">Release Planning · Risk Management · Stakeholder Management · Estimation · Scaling</div>
+
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <h3 style="color:var(--teal)">🔥 High-Probability Topics</h3>
+      <ul>
+        <li>Agile release planning — roadmap and sprints (10/16 mark)</li>
+        <li>Risk management in Agile (5/10 mark)</li>
+        <li>Agile estimation — Planning Poker, T-shirt sizing (5 mark)</li>
+        <li>Stakeholder management in Agile</li>
+        <li>Scaling Agile — SAFe, LeSS, Nexus (10/16 mark)</li>
+        <li>PMO in Agile organizations</li>
+        <li>Agile contract types</li>
+      </ul>
+    </div>
+    <div class="analysis-card">
+      <h3 style="color:var(--red)">⚠️ Tricky Areas</h3>
+      <ul>
+        <li>Release plan ≠ sprint plan — different granularity</li>
+        <li>Agile risk management is continuous, not one-time</li>
+        <li>Story points are relative, not absolute time estimates</li>
+        <li>SAFe PI Planning ≠ Sprint Planning</li>
+        <li>Agile doesn't eliminate documentation — "just enough"</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- RELEASE PLANNING -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(0,204,170,0.15);color:var(--teal)">T1</div>
+      <h2>Agile Release Planning & Estimation</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <div class="def-box">
+        <div class="label">Release Planning</div>
+        <p><strong>Agile Release Planning</strong> is the process of creating a high-level plan that maps the Product Backlog to a release schedule, determining which features will be delivered in which sprints to achieve a defined release goal. It balances scope, schedule, and team capacity.</p>
+      </div>
+
+      <h3 style="margin:1rem 0 0.6rem;font-size:0.95rem">Estimation Techniques</h3>
+      <table class="styled-table">
+        <thead><tr><th>Technique</th><th>How It Works</th><th>Best For</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent);font-weight:600">Planning Poker</td><td>Team members individually reveal Fibonacci-sequence cards (1,2,3,5,8,13,21) simultaneously. Discuss outliers. Re-vote until consensus. Fibonacci chosen because estimation uncertainty grows non-linearly.</td><td>Sprint planning, backlog grooming</td></tr>
+          <tr><td style="color:var(--accent2);font-weight:600">T-shirt Sizing</td><td>Stories sized as XS, S, M, L, XL, XXL. Quick relative sizing without numbers. Later mapped to story points. Good for portfolio-level sizing.</td><td>Early backlog sizing, large batches</td></tr>
+          <tr><td style="color:var(--accent3);font-weight:600">Affinity Mapping</td><td>Team places stories on wall, physically groups by relative size. Faster than planning poker for large backlogs. No individual voting bias.</td><td>Large backlog estimation, new teams</td></tr>
+          <tr><td style="color:var(--green);font-weight:600">Wideband Delphi</td><td>Anonymous estimates, expert moderator, multiple rounds. Reduces anchoring bias. More formal than Planning Poker.</td><td>Early-stage, complex features</td></tr>
+        </tbody>
+      </table>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-5">5 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">Explain Planning Poker as an Agile estimation technique. Why are Fibonacci numbers used? (5M)</div>
+          <div class="answer">
+            <strong>Planning Poker</strong> is a consensus-based Agile estimation technique used to assign story points to Product Backlog Items (PBIs).<br><br>
+            <strong>Process:</strong><br>
+            1. Product Owner presents a user story and answers clarifying questions<br>
+            2. Each team member selects a card from their deck (0, ½, 1, 2, 3, 5, 8, 13, 20, 40, 100, ?) without revealing it<br>
+            3. All cards are revealed simultaneously (prevents anchoring bias)<br>
+            4. Highest and lowest estimators explain their reasoning<br>
+            5. Discussion, then re-vote until consensus is reached<br><br>
+            <strong>Why Fibonacci Numbers:</strong> Fibonacci sequence (1, 2, 3, 5, 8, 13, 21...) reflects the inherent uncertainty in estimating larger stories. A story estimated at 8 has more uncertainty than one at 3 — the increasing gaps in the sequence acknowledge that large stories are harder to estimate precisely. It also prevents false precision (you can't estimate 7 when 5 and 8 are your only adjacent options).<br><br>
+            <strong>Benefit:</strong> Prevents anchoring, surfaces hidden assumptions, leverages collective intelligence, and produces more accurate estimates than individual expert estimates.
+          </div>
+        </div>
+      </div>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-16">16 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Long Q</div>
+          <div class="question">Explain Agile Release Planning in detail. How is it connected to sprint planning and velocity? Include a diagram. (16M)</div>
+          <div class="model-answer">
+            <div class="ma-header">★ Full Model Answer</div>
+            <h4>1. Introduction</h4>
+            <p>Agile Release Planning is a strategic planning activity that creates a roadmap for delivering a product increment over multiple sprints. Unlike traditional project plans with fixed scope and dates, Agile Release Plans balance scope, schedule, team capacity (velocity), and business priority dynamically. The plan provides just enough structure for commitment while maintaining flexibility for adaptation.</p>
+            <h4>2. Levels of Agile Planning (Draw hierarchy diagram)</h4>
+            <ul>
+              <li><strong>Portfolio/Strategy Level:</strong> Annual — which products to build, strategic themes, budget allocation</li>
+              <li><strong>Release Level:</strong> Quarterly — which features in this release, target date, quality criteria</li>
+              <li><strong>Sprint Level:</strong> Every 2-4 weeks — which stories in this sprint, specific tasks, sprint goal</li>
+              <li><strong>Daily Level:</strong> Each day — what will I complete today, what's blocking me</li>
+            </ul>
+            <h4>3. Release Planning Process</h4>
+            <ul>
+              <li><strong>Step 1 — Define Release Goal:</strong> Business-level outcome the release delivers (not just a feature list). Example: "Enable customer self-service for account management."</li>
+              <li><strong>Step 2 — Estimate Backlog:</strong> Team uses Planning Poker to estimate all features/stories in release scope in story points.</li>
+              <li><strong>Step 3 — Determine Velocity:</strong> Use historical velocity (average of last 3 sprints). For new teams, use conservative initial estimate (typically 20-30 SP).</li>
+              <li><strong>Step 4 — Calculate Release Duration:</strong> Total SP in release scope ÷ average velocity = number of sprints needed. Example: 200 SP backlog ÷ 40 SP/sprint = 5 sprints = 10 weeks (2-week sprints).</li>
+              <li><strong>Step 5 — Prioritize and Sequence:</strong> PO orders stories by value + dependency. High-value, low-risk items scheduled early. Technical foundation stories in Sprint 1.</li>
+              <li><strong>Step 6 — Create Release Roadmap:</strong> Visual plan showing which features deliver in which sprint, mapped to milestones and release date.</li>
+            </ul>
+            <h4>4. Connection to Sprint Planning</h4>
+            <ul>
+              <li>Release plan is the parent; sprint plans are the children</li>
+              <li>Each sprint plan selects items from the top of the release-ordered backlog</li>
+              <li>After each sprint, release plan is re-evaluated based on actual velocity</li>
+              <li>If velocity is lower than expected → either reduce scope or extend timeline (negotiate with stakeholders)</li>
+              <li>If velocity is higher → opportunity to add more features or release earlier</li>
+            </ul>
+            <h4>5. Velocity in Release Planning</h4>
+            <ul>
+              <li>Velocity is the input to release planning — not a target to maximize</li>
+              <li>Inflating velocity artificially leads to overcommitment and quality degradation</li>
+              <li>Sustainable velocity supports accurate long-term forecasting</li>
+              <li>Velocity should trend upward over time as team matures and removes impediments</li>
+            </ul>
+            <h4>6. Handling Uncertainty — Cone of Uncertainty</h4>
+            <p>Early release plans have high uncertainty (±50-100%). As sprints progress, uncertainty reduces (the Cone of Uncertainty narrows). This is why Agile plans are revisited every sprint rather than locked in at the start.</p>
+            <h4>7. Advantages of Agile Release Planning</h4>
+            <ul>
+              <li>Stakeholders see value delivered incrementally rather than waiting for end</li>
+              <li>Early releases test market assumptions and gather real user feedback</li>
+              <li>Scope can be adjusted at release boundaries without impacting team velocity</li>
+              <li>Business can make GO/NO-GO decisions at each sprint boundary</li>
+            </ul>
+            <h4>8. Conclusion</h4>
+            <p>Agile Release Planning transforms the traditional binary "on-time/late" project status into a continuous, transparent value delivery conversation with stakeholders. By grounding plans in empirical velocity data and reassessing every sprint, organizations achieve both predictability and adaptability — the core promise of the Agile approach.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCALING AGILE -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <div class="topic-num" style="background:rgba(0,212,255,0.15);color:var(--accent)">T2</div>
+      <h2>Scaling Agile — SAFe, LeSS, Nexus</h2>
+      <div class="topic-toggle">▾</div>
+    </div>
+    <div class="topic-body open">
+      <table class="styled-table">
+        <thead><tr><th>Framework</th><th>Full Name</th><th>Scale</th><th>Key Concept</th><th>Unique Feature</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--accent);font-weight:700">SAFe</td>
+            <td>Scaled Agile Framework</td>
+            <td>50-10,000+ people</td>
+            <td>Agile Release Train (ART) — 50-125 people. PI Planning every 8-12 weeks.</td>
+            <td>Business Agility model; portfolio, solution, program, team levels</td>
+          </tr>
+          <tr>
+            <td style="color:var(--accent2);font-weight:700">LeSS</td>
+            <td>Large-Scale Scrum</td>
+            <td>2-8 teams (LeSS), up to hundreds (LeSS Huge)</td>
+            <td>One Product Backlog, One PO, shared sprint ceremonies</td>
+            <td>Minimal bureaucracy — extends Scrum directly with minimal added roles</td>
+          </tr>
+          <tr>
+            <td style="color:var(--accent3);font-weight:700">Nexus</td>
+            <td>Nexus Integration Framework</td>
+            <td>3-9 Scrum teams</td>
+            <td>Nexus Integration Team coordinates dependencies. Joint Sprint Review.</td>
+            <td>Nexus Sprint Backlog shows cross-team dependencies explicitly</td>
+          </tr>
+          <tr>
+            <td style="color:var(--green);font-weight:700">Scrum of Scrums</td>
+            <td>—</td>
+            <td>Multiple Scrum teams</td>
+            <td>Representative from each team meets daily to coordinate</td>
+            <td>Lightweight — no new roles; just an additional coordination meeting</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="mark-section">
+        <div class="mark-header"><span class="mark-badge mark-10">10 MARKS</span></div>
+        <div class="q-block">
+          <div class="q-label">Predicted Q</div>
+          <div class="question">Explain SAFe (Scaled Agile Framework) and how it addresses Agile scaling challenges. (10M)</div>
+          <div class="model-answer">
+            <div class="ma-header">★ Model Answer</div>
+            <h4>Introduction</h4>
+            <p>As organizations grow, applying Scrum to a single 7-person team is insufficient. Scaling Agile to 50, 500, or 5,000 people requires a framework that preserves Agile principles while managing coordination, dependencies, and governance at scale. SAFe (Scaled Agile Framework) is the most widely adopted scaling framework, providing four levels of planning and execution.</p>
+            <h4>SAFe Four-Level Architecture</h4>
+            <ul>
+              <li><strong>Team Level:</strong> Individual Scrum or Kanban teams (5-11 people) working in 2-week sprints. Follows standard Scrum practices. Connects to Program Level through team backlogs.</li>
+              <li><strong>Program Level (ART — Agile Release Train):</strong> 50-125 people organized as an Agile Release Train. Operates on a Program Increment (PI) of 8-12 weeks (5 sprints). Cross-team ceremonies: ART Sync, PO Sync, System Demo every sprint.</li>
+              <li><strong>Large Solution Level:</strong> For systems too large for a single ART. Multiple ARTs coordinated by a Solution Train. Solution Architect role added.</li>
+              <li><strong>Portfolio Level:</strong> Strategic funding, portfolio Kanban for epics, OKRs aligned to business strategy. Lean budgets replace project-based funding.</li>
+            </ul>
+            <h4>PI Planning — Cornerstone of SAFe</h4>
+            <ul>
+              <li>2-day face-to-face planning event for entire ART (every 10 weeks)</li>
+              <li>Business owners present PI objectives; teams plan their sprints</li>
+              <li>Dependencies between teams identified and resolved</li>
+              <li>Output: Team PI objectives + ART PI objectives (committed and stretch)</li>
+              <li>Described as "the most important regular event in SAFe"</li>
+            </ul>
+            <h4>Key SAFe Roles Added Above Team Level</h4>
+            <ul>
+              <li><strong>Release Train Engineer (RTE):</strong> Servant-leader for ART — similar to SM but at program level</li>
+              <li><strong>Product Management:</strong> Owns Program Backlog (Features, not User Stories)</li>
+              <li><strong>System Architect:</strong> Technical leadership across teams in ART</li>
+            </ul>
+            <h4>SAFe Benefits</h4>
+            <ul>
+              <li>Aligns 100s of teams to common business goals</li>
+              <li>Manages cross-team dependencies transparently</li>
+              <li>Lean portfolio management replaces project-based funding</li>
+              <li>PI Planning creates shared understanding across entire ART</li>
+            </ul>
+            <h4>Conclusion</h4>
+            <p>SAFe enables organizations to scale Agile beyond individual teams by introducing coordination mechanisms (ART, PI Planning) while preserving core Agile principles at the team level. It is particularly valuable for large enterprises with complex technical portfolios and multiple interdependent development streams.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RISK MANAGEMENT -->
+      <h3 style="margin:1.5rem 0 0.8rem;font-size:1rem;color:var(--text)">Agile Risk Management</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4 style="color:var(--accent)">ROAM Framework (SAFe)</h4>
+          <ul>
+            <li><strong>R</strong>esolved — risk addressed, no longer threat</li>
+            <li><strong>O</strong>wned — person assigned to manage risk</li>
+            <li><strong>A</strong>ccepted — risk acknowledged, no mitigation</li>
+            <li><strong>M</strong>itigated — action taken to reduce probability/impact</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4 style="color:var(--accent2)">Risk in Agile Sprints</h4>
+          <ul>
+            <li>Risks identified in Sprint Planning and Retrospectives</li>
+            <li>Risk backlog — separate from product backlog</li>
+            <li>Short sprints = frequent risk reassessment</li>
+            <li>Spike stories for technical risk investigation</li>
+            <li>Burn-down as risk indicator (flat line = risk)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- REVISION SHEET M7 -->
+      <div class="revision-sheet" style="margin-top:2rem">
+        <h3>📋 Module 7 — One-Page Revision Sheet</h3>
+        <div class="rev-grid">
+          <div class="rev-item">
+            <h4>Release Planning Formula</h4>
+            <ul>
+              <li>Sprints needed = Total SP ÷ Velocity</li>
+              <li>200 SP ÷ 40 SP/sprint = 5 sprints</li>
+              <li>Use last 3 sprint average velocity</li>
+              <li>Re-plan after every sprint</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>Estimation Techniques</h4>
+            <ul>
+              <li>Planning Poker = Fibonacci, consensus</li>
+              <li>T-shirt = XS/S/M/L/XL, quick</li>
+              <li>Affinity = physical grouping, fast</li>
+              <li>Story points are RELATIVE, not hours</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>Scaling Frameworks</h4>
+            <ul>
+              <li>SAFe = ART + PI Planning (enterprise)</li>
+              <li>LeSS = One PO, minimal added roles</li>
+              <li>Nexus = 3-9 teams, NIT team</li>
+              <li>SoS = representative daily meeting</li>
+            </ul>
+          </div>
+          <div class="rev-item">
+            <h4>Risk ROAM</h4>
+            <ul>
+              <li>R = Resolved</li>
+              <li>O = Owned (person assigned)</li>
+              <li>A = Accepted</li>
+              <li>M = Mitigated</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- PREDICTED QUESTIONS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="pq" class="module-section">
+  <div class="section-title">Predicted University Questions</div>
+  <div class="section-subtitle">Comprehensive question bank across all modules — prioritized by probability</div>
+
+  <div class="pq-section">
+    <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--green)">Top 20 Predicted 2-Mark Questions</h3>
+    <div class="pq-grid">
+      <div class="pq-card">
+        <div class="pq-card-header" style="background:rgba(0,255,136,0.1);color:var(--green)">Module 1 & 2 — KM & ALM</div>
+        <div class="pq-card-body">
+          <ol class="pq-list">
+            <li class="pq-item">Define Knowledge Management. (M1)</li>
+            <li class="pq-item">Distinguish tacit vs explicit knowledge. (M1)</li>
+            <li class="pq-item">What is the SECI model? Name its quadrants. (M1)</li>
+            <li class="pq-item">Define Organizational KM vs Personal KM. (M1)</li>
+            <li class="pq-item">What are KM drivers? Give two examples. (M1)</li>
+            <li class="pq-item">Define ALM. How does it differ from SDLC? (M2)</li>
+            <li class="pq-item">What is traceability in ALM? (M2)</li>
+          </ol>
+        </div>
+      </div>
+      <div class="pq-card">
+        <div class="pq-card-header" style="background:rgba(0,212,255,0.1);color:var(--accent)">Module 3 & 6 — Scrum & Metrics</div>
+        <div class="pq-card-body">
+          <ol class="pq-list">
+            <li class="pq-item">State the 4 values of the Agile Manifesto. (M3)</li>
+            <li class="pq-item">Define Scrum Master's role. (M3)</li>
+            <li class="pq-item">What is the Sprint time-box? (M3)</li>
+            <li class="pq-item">Differentiate Sprint Review vs Retrospective. (M3)</li>
+            <li class="pq-item">Define velocity in Agile. (M6)</li>
+            <li class="pq-item">What does a burn-down chart show? (M6)</li>
+            <li class="pq-item">Define code coverage. Name its types. (M6)</li>
+            <li class="pq-item">What is a feature in FDD? (M6)</li>
+          </ol>
+        </div>
+      </div>
+      <div class="pq-card">
+        <div class="pq-card-header" style="background:rgba(255,221,68,0.1);color:var(--gold)">Module 5 & 7 — CI/CD & PM</div>
+        <div class="pq-card-body">
+          <ol class="pq-list">
+            <li class="pq-item">Distinguish CI vs Continuous Delivery. (M5)</li>
+            <li class="pq-item">What is a feature flag? (M5)</li>
+            <li class="pq-item">Define blue-green deployment. (M5)</li>
+            <li class="pq-item">What is a Planning Poker? (M7)</li>
+            <li class="pq-item">Define Agile Release Planning. (M7)</li>
+            <li class="pq-item">What is SAFe? Name its levels. (M7)</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="pq-section">
+    <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--accent)">Top 20 Predicted 5-Mark Questions</h3>
+    <div class="pq-grid">
+      <div class="pq-card">
+        <div class="pq-card-header" style="background:rgba(0,212,255,0.1);color:var(--accent)">Modules 1-3</div>
+        <div class="pq-card-body">
+          <ol class="pq-list">
+            <li class="pq-item">Explain SECI model with examples. (M1)</li>
+            <li class="pq-item">List and explain 5 KM drivers. (M1)</li>
+            <li class="pq-item">Describe KM in CMM Levels 2, 3, and 4. (M1)</li>
+            <li class="pq-item">Explain TFS features supporting ALM. (M2)</li>
+            <li class="pq-item">Distinguish ALM from traditional SDLC. (M2)</li>
+            <li class="pq-item">Explain any 6 principles of the Agile Manifesto. (M3)</li>
+            <li class="pq-item">Compare Agile vs Waterfall methodology. (M3)</li>
+          </ol>
+        </div>
+      </div>
+      <div class="pq-card">
+        <div class="pq-card-header" style="background:rgba(123,47,255,0.1);color:var(--accent2)">Modules 5-7</div>
+        <div class="pq-card-body">
+          <ol class="pq-list">
+            <li class="pq-item">Explain the stages of a CI/CD pipeline. (M5)</li>
+            <li class="pq-item">Compare blue-green vs canary deployment. (M5)</li>
+            <li class="pq-item">What is Infrastructure as Code? Advantages? (M5)</li>
+            <li class="pq-item">Explain velocity and how it aids release planning. (M6)</li>
+            <li class="pq-item">Compare burn-down and burn-up charts. (M6)</li>
+            <li class="pq-item">Explain FDD and its 5 activities. (M6)</li>
+            <li class="pq-item">Explain Planning Poker estimation technique. (M7)</li>
+          </ol>
+        </div>
+      </div>
+      <div class="pq-card">
+        <div class="pq-card-header" style="background:rgba(255,107,53,0.1);color:var(--accent3)">Cross-Module</div>
+        <div class="pq-card-body">
+          <ol class="pq-list">
+            <li class="pq-item">Explain Scrum artifacts with commitments. (M3)</li>
+            <li class="pq-item">Describe the Daily Scrum event. (M3)</li>
+            <li class="pq-item">What is ROAM in Agile risk management? (M7)</li>
+            <li class="pq-item">Explain DevOps CALMS framework. (M5)</li>
+            <li class="pq-item">Compare SAFe, LeSS, and Nexus frameworks. (M7)</li>
+            <li class="pq-item">Explain code coverage types with examples. (M6)</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="pq-section">
+    <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--accent3)">Top 15 Predicted 10-Mark Questions</h3>
+    <ol class="pq-list" style="background:var(--card);border-radius:12px;padding:1.2rem 1.5rem;border:1px solid var(--border)">
+      <li class="pq-item">Explain SECI model with diagram and software application examples. (M1)</li>
+      <li class="pq-item">Describe KM components (People, Process, Technology) with industry examples. (M1)</li>
+      <li class="pq-item">How does KM evolve through CMM levels 1-5? (M1)</li>
+      <li class="pq-item">Explain ALM lifecycle with diagram. Compare ALM vs SDLC. (M2)</li>
+      <li class="pq-item">Describe traceability, visibility, and collaboration in ALM with TFS context. (M2)</li>
+      <li class="pq-item">Explain Scrum roles with responsibilities. How does Scrum Master differ from a Project Manager? (M3)</li>
+      <li class="pq-item">Describe all Scrum events with time-boxes and purpose. (M3)</li>
+      <li class="pq-item">Explain CI/CD pipeline stages with deployment strategies. (M5)</li>
+      <li class="pq-item">Describe DevOps and its integration with Agile. Compare Microservices vs Monolithic. (M5)</li>
+      <li class="pq-item">Explain burn-down and burn-up charts with diagrams. When is each preferred? (M6)</li>
+      <li class="pq-item">Describe Agile metrics: velocity, code coverage, bug trend — with examples. (M6)</li>
+      <li class="pq-item">Explain Agile Release Planning process and its connection to velocity. (M7)</li>
+      <li class="pq-item">Describe SAFe framework with its levels and PI Planning. (M7)</li>
+      <li class="pq-item">Explain risk management in Agile projects using ROAM framework. (M7)</li>
+      <li class="pq-item">Compare scaling frameworks: SAFe vs LeSS vs Nexus. (M7)</li>
+    </ol>
+  </div>
+
+  <hr class="sep">
+
+  <div class="pq-section">
+    <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--purple)">Top 10 Predicted 16-Mark Questions</h3>
+    <ol class="pq-list" style="background:var(--card);border-radius:12px;padding:1.2rem 1.5rem;border:2px solid rgba(170,68,255,0.3)">
+      <li class="pq-item" style="padding:0.5rem 0;font-size:0.9rem"><strong style="color:var(--text)">Q1 (M1+M3):</strong> Explain the SECI model of Knowledge Management with diagram. How does SECI align with Agile retrospectives and knowledge capture practices?</li>
+      <li class="pq-item" style="padding:0.5rem 0;font-size:0.9rem"><strong style="color:var(--text)">Q2 (M3):</strong> Explain Scrum framework in detail covering roles, events, artifacts, and three pillars. Include labeled diagram of Sprint lifecycle.</li>
+      <li class="pq-item" style="padding:0.5rem 0;font-size:0.9rem"><strong style="color:var(--text)">Q3 (M5):</strong> Discuss the CI/CD pipeline in Agile development with diagram. Explain deployment strategies and DORA metrics for measuring DevOps performance.</li>
+      <li class="pq-item" style="padding:0.5rem 0;font-size:0.9rem"><strong style="color:var(--text)">Q4 (M7):</strong> Explain Agile Release Planning process in detail. How does velocity affect release planning? Describe estimation techniques used in Agile.</li>
+      <li class="pq-item" style="padding:0.5rem 0;font-size:0.9rem"><strong style="color:var(--text)">Q5 (M2):</strong> Describe Application Lifecycle Management (ALM) with lifecycle diagram. Explain how TFS enables traceability, visibility, and collaboration across the ALM phases.</li>
+      <li class="pq-item" style="padding:0.5rem 0;font-size:0.9rem"><strong style="color:var(--text)">Q6 (M6):</strong> Explain Agile project metrics — velocity, burn-down chart, burn-up chart, and code coverage. Include diagrams and explain how these metrics support sprint management.</li>
+      <li class="pq-item" style="padding:0.5rem 0;font-size:0.9rem"><strong style="color:var(--text)">Q7 (M7):</strong> Explain SAFe (Scaled Agile Framework) with its four levels, key roles, and PI Planning. Compare with LeSS and Nexus.</li>
+      <li class="pq-item" style="padding:0.5rem 0;font-size:0.9rem"><strong style="color:var(--text)">Q8 (M1):</strong> Explain KM components (People, Process, Technology), KM drivers, and KM evolution through CMM levels with examples from the software industry.</li>
+      <li class="pq-item" style="padding:0.5rem 0;font-size:0.9rem"><strong style="color:var(--text)">Q9 (M3+M5):</strong> Compare Agile and Waterfall methodologies. Explain how DevOps extends Agile into continuous delivery using CI/CD pipelines.</li>
+      <li class="pq-item" style="padding:0.5rem 0;font-size:0.9rem"><strong style="color:var(--text)">Q10 (M6):</strong> Explain Feature Driven Development (FDD) with its five activities. Compare FDD with Scrum in terms of team structure, planning, and delivery approach.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- FINAL STRATEGY -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="strategy" class="module-section">
+  <div class="section-title">Final Exam Strategy</div>
+  <div class="section-subtitle">Time-boxed study plans, guaranteed pass topics, and distinction strategies</div>
+
+  <div class="strategy-grid">
+    <div class="strategy-card">
+      <div class="strategy-card-header" style="background:rgba(255,68,102,0.15);color:var(--red)">🚨 Only 3 Hours Left — Revise This</div>
+      <ul class="strategy-card-body">
+        <li>Scrum: 3 roles + 5 events + 3 artifacts (30 min)</li>
+        <li>Agile Manifesto: 4 values (memorize exactly) (10 min)</li>
+        <li>CI/CD: 3 definitions + pipeline stages (20 min)</li>
+        <li>Burn-down chart: how to read + ideal vs actual (15 min)</li>
+        <li>Velocity: definition + calculation formula (10 min)</li>
+        <li>SECI model: 4 quadrants + one example each (20 min)</li>
+        <li>KM Components: People+Process+Technology (15 min)</li>
+        <li>ALM lifecycle: 6 phases + TFS role (20 min)</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-card-header" style="background:rgba(255,221,68,0.15);color:var(--gold)">⏱ Only 1 Day Left — Study Order</div>
+      <ul class="strategy-card-body">
+        <li>Hour 1-2: Module 3 (Scrum) — highest weightage</li>
+        <li>Hour 3-4: Module 5 (CI/CD + DevOps)</li>
+        <li>Hour 5-6: Module 6 (Velocity + Burn charts + FDD)</li>
+        <li>Hour 7-8: Module 7 (Release Planning + SAFe)</li>
+        <li>Hour 9-10: Module 1 (SECI + KM Components + CMM)</li>
+        <li>Hour 11: Module 2 (ALM lifecycle + TFS + Traceability)</li>
+        <li>Hour 12: Module 4 (CMMI-TFS — skim only)</li>
+        <li>Final hour: Re-read all revision sheets</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-card-header" style="background:rgba(0,255,136,0.12);color:var(--green)">✅ Guaranteed Pass Topics (Learn These First)</div>
+      <ul class="strategy-card-body">
+        <li>Agile Manifesto — 4 values (always 2M)</li>
+        <li>Define Scrum roles (always asked)</li>
+        <li>Burn-down chart reading (always 5M)</li>
+        <li>Velocity definition and formula (always 2M)</li>
+        <li>CI vs CD vs Continuous Deployment (always 5M)</li>
+        <li>KM definition + tacit vs explicit (always 2M)</li>
+        <li>ALM lifecycle phases (always 5-10M)</li>
+        <li>Scrum events + time-boxes (always asked)</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-card-header" style="background:rgba(170,68,255,0.15);color:var(--purple)">🏆 Distinction Topics (For 80%+ Score)</div>
+      <ul class="strategy-card-body">
+        <li>SECI + 'Ba' concept in software context</li>
+        <li>Scrum 3 pillars + DoD vs DoR distinction</li>
+        <li>DORA metrics (all 4 with elite benchmarks)</li>
+        <li>SAFe PI Planning details + ART concept</li>
+        <li>Cone of Uncertainty in release planning</li>
+        <li>Technical debt management in Agile</li>
+        <li>Conway's Law in Microservices context</li>
+        <li>CALMS DevOps framework</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem">
+    <h3 style="font-size:1.1rem;margin-bottom:1rem;font-weight:700">Module Priority Ranking (Scoring Potential)</h3>
+    <table class="styled-table">
+      <thead><tr><th>Rank</th><th>Module</th><th>Scoring Potential</th><th>Study Time Allocation</th><th>Must-Cover Topics</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--gold);font-weight:700">#1</td><td>Module 3: Scrum & Agile</td><td style="color:var(--green)">Very High — foundational</td><td>30% of prep time</td><td>Roles, Events, Artifacts, Manifesto</td></tr>
+        <tr><td style="color:var(--accent);font-weight:700">#2</td><td>Module 5: Cloud & CI/CD</td><td style="color:var(--green)">Very High — technical depth</td><td>25% of prep time</td><td>CI/CD pipeline, DevOps, DORA</td></tr>
+        <tr><td style="color:var(--accent2);font-weight:700">#3</td><td>Module 7: Agile PM</td><td style="color:var(--accent)">High — practical application</td><td>20% of prep time</td><td>Release planning, SAFe, Estimation</td></tr>
+        <tr><td style="color:var(--accent3);font-weight:700">#4</td><td>Module 6: Metrics</td><td style="color:var(--accent)">High — diagram-heavy = easy marks</td><td>15% of prep time</td><td>Velocity, Burn charts, FDD</td></tr>
+        <tr><td style="color:var(--text2);font-weight:700">#5</td><td>Module 1: KM</td><td style="color:var(--yellow)">Medium — definition-heavy</td><td>5% of prep time</td><td>SECI, KM Components, CMM</td></tr>
+        <tr><td style="color:var(--text2);font-weight:700">#6</td><td>Module 2: ALM</td><td style="color:var(--yellow)">Medium — diagram helps</td><td>4% of prep time</td><td>ALM lifecycle, TFS, Traceability</td></tr>
+        <tr><td style="color:var(--text2);font-weight:700">#7</td><td>Module 4: CMMI+TFS</td><td style="color:var(--red)">Low — last priority</td><td>1% of prep time</td><td>CMMI template in TFS, traceability</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="write-guide" style="margin-top:2rem">
+    <h4>✍ Universal Exam Writing Rules — Apply to Every Answer</h4>
+    <div class="write-step"><div class="step-num">1</div><p><strong>Never start with "It is..."</strong> — Start with the topic name directly. "Scrum is an agile framework..." not "It is a framework..."</p></div>
+    <div class="write-step"><div class="step-num">2</div><p><strong>Draw diagrams early</strong> — For 10M and 16M questions, draw the diagram in the first third of your answer, not at the end. Examiners scan diagrams first.</p></div>
+    <div class="write-step"><div class="step-num">3</div><p><strong>Use subheadings always</strong> — Even in 5M answers, use bold subheadings. It signals structure and makes scanning easier for the examiner.</p></div>
+    <div class="write-step"><div class="step-num">4</div><p><strong>Include ONE real-world example per major point</strong> — Infosys, TCS, Microsoft, Netflix, Amazon are safe examples for any tech context.</p></div>
+    <div class="write-step"><div class="step-num">5</div><p><strong>Conclude with a synthesis sentence</strong> — "Thus, [topic] enables organizations to [benefit] by [mechanism]." — 2 lines, always present.</p></div>
+    <div class="write-step"><div class="step-num">6</div><p><strong>Use comparison tables</strong> — Any "compare" question needs a 3-column table: Dimension | Item A | Item B. Tables earn full marks efficiently.</p></div>
+    <div class="warn-box"><div class="label">❌ Top Exam Mistakes to Avoid</div>
+      1. Confusing Sprint Review (demo to stakeholders) with Retrospective (team self-improvement)<br>
+      2. Calling Scrum Master a Project Manager — always say "servant-leader"<br>
+      3. Not including time-boxes for Scrum events<br>
+      4. Writing velocity in hours — it's STORY POINTS<br>
+      5. Treating CI and CD as the same thing<br>
+      6. Forgetting the Commitment (Product Goal, Sprint Goal, DoD) for each artifact
+    </div>
+  </div>
+
+  <div class="revision-sheet" style="margin-top:2rem">
+    <h3>⚡ Last-Minute Formula & One-Liner Sheet</h3>
+    <div class="rev-grid">
+      <div class="rev-item">
+        <h4>Formulas</h4>
+        <ul>
+          <li>Velocity = Sum SP of Done PBIs</li>
+          <li>Avg Velocity = (S1+S2+S3) ÷ 3</li>
+          <li>Sprints to Release = Backlog SP ÷ Velocity</li>
+          <li>Coverage % = (Lines tested ÷ Total lines) × 100</li>
+        </ul>
+      </div>
+      <div class="rev-item">
+        <h4>One-line Differences</h4>
+        <ul>
+          <li>CI = auto build+test | CD = ready for prod | CDeploy = auto prod</li>
+          <li>Burn-Down = remaining | Burn-Up = completed + total</li>
+          <li>SM = servant-leader | PM = authority-based manager</li>
+          <li>Review = demo to stakeholders | Retro = team process improvement</li>
+        </ul>
+      </div>
+      <div class="rev-item">
+        <h4>Time-box Anchors</h4>
+        <ul>
+          <li>Sprint = 1-4 weeks (never extended)</li>
+          <li>Daily Scrum = 15 minutes</li>
+          <li>Sprint Planning = ≤8 hrs (4-week sprint)</li>
+          <li>Review = ≤4 hrs | Retro = ≤3 hrs</li>
+          <li>PI Planning (SAFe) = 2 days</li>
+        </ul>
+      </div>
+      <div class="rev-item">
+        <h4>Diagram Checklist</h4>
+        <ul>
+          <li>SECI = 2×2 grid (4 quadrants)</li>
+          <li>Scrum = Sprint box with 5 events + artifacts</li>
+          <li>CI/CD = 7-stage pipeline left→right</li>
+          <li>Burn-Down = diagonal ideal + actual line</li>
+          <li>ALM = 6-phase linear flow with feedback loop</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+function showModule(id) {
+  document.querySelectorAll('.module-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toggleTopic(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.topic-toggle');
+  if (body.classList.contains('open')) {
+    body.classList.remove('open');
+    body.style.display = 'none';
+    toggle.textContent = '▸';
+  } else {
+    body.classList.add('open');
+    body.style.display = 'block';
+    toggle.textContent = '▾';
+  }
+}
+// Init: close all except first open ones
+document.querySelectorAll('.topic-body:not(.open)').forEach(b => b.style.display = 'none');
+</script>
+</body>
+</html>
